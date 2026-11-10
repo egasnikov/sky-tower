@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sky Tower Floor 02 - Tenanted Acquisition, Sell Vacant</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0D3B5C;--blue:#4A7FB5;--grey:#6E7B8B;--cyan:#00ACC1;--pale:#E0EAF2;--line:#D0D8E0;--gold:#F5B731;--orange:#F08A1D;--bg:#fff;--soft:#F5F8FB}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--navy);background:var(--bg);font-size:14px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 60px}
+header{background:var(--blue);color:#fff;padding:22px 18px}
+header .wrap{padding:0 18px}header h1{margin:0;font-size:22px;font-weight:700}header p{margin:4px 0 0;opacity:.92;font-size:13px}
+.conf{display:inline-block;background:var(--gold);color:var(--navy);font-weight:600;font-size:11px;padding:2px 8px;border-radius:3px;margin-top:8px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:18px 0}
+.kpi{background:var(--pale);border-top:3px solid var(--cyan);padding:12px;border-radius:4px}
+.kpi .l{font-size:11px;color:var(--grey);text-transform:uppercase;letter-spacing:.04em}.kpi .v{font-size:21px;font-weight:700;margin-top:2px}.kpi .s{font-size:11px;color:var(--grey)}
+h2{font-size:16px;margin:30px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--pale)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{border:1px solid var(--line);border-radius:4px;padding:14px;background:#fff}.card h3{margin:0 0 8px;font-size:13px;color:var(--blue);text-transform:uppercase;letter-spacing:.04em}
+.card p{margin:0 0 6px}
+.panel{position:sticky;top:0;z-index:5;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:12px 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px}
+.ctl label{display:flex;justify-content:space-between;font-size:11px;color:var(--grey);text-transform:uppercase;letter-spacing:.03em}.ctl label b{color:var(--navy);font-size:12px}
+.ctl input[type=range]{width:100%;accent-color:var(--blue)}.ctl select{width:100%;padding:4px;border:1px solid var(--line);border-radius:3px;font-family:inherit}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+th{background:var(--pale);font-weight:600;font-size:12px}tr.tot td{font-weight:700;border-top:2px solid var(--blue)}
+td.lab{width:58%}.neg{color:var(--grey)}
+.sens td{text-align:center}.sens th{text-align:center}.sens td.base{outline:2px solid var(--gold);font-weight:700}
+.h0{background:#fff}.h1{background:#E0EAF2}.h2{background:#B9D3E8}.h3{background:#8FB8DC}.h4{background:#4A7FB5;color:#fff}
+.note{font-size:12px;color:var(--grey)}.flag{border-left:3px solid var(--gold);padding:8px 12px;background:#FFF9EA;margin:8px 0;font-size:13px}
+.flag.cy{border-color:var(--cyan);background:#EAF8FA}
+svg text{font-family:Inter,sans-serif}
+footer{margin-top:34px;font-size:11px;color:var(--grey);border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}.panel{grid-template-columns:1fr 1fr;position:static}}
+</style></head><body>
+<header><div class="wrap">
+<h1>Sky Tower Floor 02 - Buy Tenanted, Collect Rent, Sell Vacant</h1>
+<p>Al Reem Island, Abu Dhabi &middot; 1,873.58 sqm &middot; JLL off-market (Anthony Garisto, 9 Nov 2026) &middot; Underwriting v1, November 2026</p>
+<span class="conf">STRICTLY CONFIDENTIAL - tenant not yet informed of sale</span>
+</div></header>
+<div class="wrap">
+
+<div class="kpis">
+ <div class="kpi"><div class="l">Total equity</div><div class="v" id="kEq"></div><div class="s" id="kEqS"></div></div>
+ <div class="kpi"><div class="l">Investor net IRR</div><div class="v" id="kIrr"></div><div class="s">unlevered, no promote</div></div>
+ <div class="kpi"><div class="l">Equity multiple</div><div class="v" id="kMult"></div><div class="s" id="kHold"></div></div>
+ <div class="kpi"><div class="l">Net profit</div><div class="v" id="kProfit"></div><div class="s">rent + value upside</div></div>
+ <div class="kpi"><div class="l">Net cash yield</div><div class="v" id="kLp"></div><div class="s" id="kLpS"></div></div>
+ <div class="kpi"><div class="l">Entry vs exit price, AED</div><div class="v" id="kUp"></div><div class="s" id="kUpS"></div></div>
+</div>
+
+<div class="grid3">
+ <div class="card"><h3>The deal</h3><p>Newly fitted full floor sold subject to lease. Guide AED 34.0M, 19 parking cards. Tenant: Abu Dhabi investment business, lease 1 May 2026 - 31 Jul 2029.</p><p class="note">Rent excl. VAT: AED 3.10M / 3.20M / 3.41M, quarterly, 3-month grace within term.</p></div>
+ <div class="card"><h3>The play</h3><p>Keep the tenant to the end of the lease and collect the rent. On 31 Jul 2029 the floor comes back vacant: sell at today's vacant full-floor rate and add the gain on top of the rental return. No early exit, no fit-out, no operations.</p><p class="note">Value upside = gap between tenanted entry price and vacant exit price per sqm.</p></div>
+ <div class="card"><h3>Read</h3><p id="verdict"></p></div>
+</div>
+
+<h2>Return stack - rent first, sale upside on top</h2>
+<div class="grid2">
+ <div class="card"><h3>Net cash yield while the tenant pays</h3><table id="coc"></table><p class="note">Net rent after owner service charge, annualised, on equity excluding recoverable VAT. Tenant stays to 31 Jul 2029 - no early exit, no compensation.</p></div>
+ <div class="card"><h3>IRR build-up</h3><table id="stack"></table><svg id="stackSvg" viewBox="0 0 520 90" width="100%"></svg><p class="note">Layer 1 returns all equity invested (price + 4% fees + DD; VAT is recovered separately) at lease end, so rent is the whole profit. Layer 2 is the vacant sale above that all-in cost, at today's rate or grown at 7% p.a. per the growth switch.</p></div>
+</div>
+
+<h2>Controls</h2>
+<div class="panel">
+ <div class="ctl"><label>Purchase price <b id="vPrice"></b></label><input type="range" id="price" min="30" max="40" step="0.5"></div>
+ <div class="ctl"><label>Vacant value today <b id="vExit"></b></label><input type="range" id="exitPsm" min="32" max="50" step="0.1"></div>
+ <div class="ctl"><label>Price growth to exit <b id="vGrow"></b></label><select id="growth"><option value="0">Flat - today's rate</option><option value="0.07">+7% p.a. compounded</option></select></div>
+ <div class="ctl"><label>Void after expiry (months) <b id="vVoid"></b></label><input type="range" id="void" min="0" max="12" step="1"></div>
+ <div class="ctl"><label>Completion <b id="vStart"></b></label><select id="start"><option value="2026-11">Dec 2026</option><option value="2027-0">Jan 2027</option><option value="2027-1">Feb 2027</option><option value="2027-2">Mar 2027</option><option value="2027-3">Apr 2027</option></select></div>
+ <div class="ctl"><label>Service charge AED/yr <b id="vSc"></b></label><input type="range" id="scAed" min="0" max="600000" step="1"></div>
+ <div class="ctl"><label>SC paid during lease by <b id="vScP"></b></label><select id="scLandlord"><option value="1">Owner (conservative)</option><option value="0">Tenant</option></select></div>
+ <div class="ctl"><label>Capex / reinstatement at exit <b id="vCapex"></b></label><input type="range" id="capex" min="0" max="5000000" step="250000"></div>
+</div>
+
+<h2>Sources &amp; uses at completion</h2>
+<div class="grid2">
+ <div class="card"><table id="su"></table></div>
+ <div class="card"><table id="exitT"></table></div>
+</div>
+
+<h2>Where the profit comes from</h2>
+<div class="card"><svg id="bridge" viewBox="0 0 1100 300" width="100%"></svg></div>
+
+<h2>Cash flow by year</h2>
+<div class="card"><table id="cfT"></table><p class="note">Rent apportioned monthly from completion (UAE practice on transfer of a tenanted unit); VAT on purchase recovered against output VAT on rent in month 3.</p></div>
+
+<h2>Sensitivity</h2>
+<div class="grid2">
+ <div class="card"><h3>IRR - purchase price vs total exit value</h3><table class="sens" id="s1"></table></div>
+ <div class="card"><h3>IRR - total exit value vs void months</h3><table class="sens" id="s2"></table></div>
+</div>
+<div class="grid2" style="margin-top:16px">
+ <div class="card"><h3>Vacant value needed for target IRR</h3><table id="be"></table><p class="note">At current price, void and costs. Value in today's money; growth switch applies on top.</p></div>
+ <div class="card"><h3>Max price to pay for target IRR</h3><table id="mp"></table><p class="note">At current exit value, void and costs.</p></div>
+</div>
+
+<h2>Key risks and diligence points</h2>
+<div class="grid2">
+ <div>
+ <div class="flag"><b>Low floor vs high-floor comp.</b> The AED 40.1M exit is scaled from a high-floor vacant deal (AED 45M for 2,100 sqm). Floor 02 has no views and will price at a discount; every AED 1M off the exit costs ~1pp of IRR.</div>
+ <div class="flag"><b>Tenant ROFR.</b> The tenant can match any agreed price. Expect them to use our offer as a valuation and match if cheap - limit exclusivity spend until the ROFR is waived or lapses.</div>
+ <div class="flag"><b>Grace period timing.</b> Modelled as May - Jul 2026 (rent years Aug - Jul). If any grace falls after completion, rent drops by up to AED 0.85M. Confirm from the signed tenancy.</div>
+ </div>
+ <div>
+ <div class="flag"><b>Tenant may want to renew.</b> A newly fitted floor 3 years in: the tenant may ask to extend. Renewal at market rent supports a tenanted exit instead - an upside option, not in base.</div>
+ <div class="flag"><b>Service charge and reinstatement.</b> Confirm who pays SC under the lease and whether the tenant must reinstate or leave the fit-out. A fitted floor sells faster; a stripped one may need capex.</div>
+ <div class="flag cy"><b>Rent is not low.</b> AED 3.1M on AED 34M is a 9.1% gross in-place yield, in line with Reem market. The issue is the entry price already reflects much of the vacant value. Note: JLL's net operating yield row (4.31% / 8.61% / 9.23%) does not reconcile to its own NOI and cost - NOI / total cost is 7.99% / 8.27% / 8.87%.</div>
+ </div>
+</div>
+
+<footer>Method: monthly cash flow from completion; IRR on monthly flows, annualised. Acquisition costs 4% per JLL (transfer 2%, agency 2%) plus AED 150k own legal/technical diligence; 5% VAT on price recovered month 3. Exit at today's vacant value (Nov 2026, optionally grown at 7% p.a. compounded to the sale date) with no sell-side fees (buyer pays transfer and agency) less any capex, closing after the void period; service charge AED 272,988/yr per JLL schedule (owner-paid), carried in void. Investor funds 100% of equity and receives 100% of cash flows - no promote, profit share or fees to Palm &amp; Peak. Tax off. Exit comp: AED 45M vacant high-floor Sky Tower deal (2,100 sqm), scaled to Floor 02's 1,873.58 sqm = AED 40.1M. Source: JLL email and acquisition/rental schedule, Nov 2026; lease terms as summarised by JLL, not yet verified against the tenancy agreement. Palm &amp; Peak, November 2026.</footer>
+</div>
+<script>// Sky Tower Floor 02 - tenanted acquisition, hold to lease expiry, sell vacant
+const LEASE = [ // lease years after 3-month grace (1 May - 31 Jul 2026)
+  { from: [2026, 7], rent: 3100000 },   // Aug 2026 - Jul 2027 (month index 0-based: 7 = Aug)
+  { from: [2027, 7], rent: 3200000 },   // Aug 2027 - Jul 2028
+  { from: [2028, 7], rent: 3412500 },   // Aug 2028 - Jul 2029
+];
+const LEASE_END = [2029, 6]; // Jul 2029 = last rent month
+const AREA = 1873.58, SQFT = 10.7639;
+
+function rentFor(y, m) { // annual rent applying in calendar month (y, m0)
+  const k = y * 12 + m;
+  if (k > LEASE_END[0] * 12 + LEASE_END[1]) return 0;
+  let r = 0;
+  for (const L of LEASE) if (k >= L.from[0] * 12 + L.from[1]) r = L.rent;
+  return r;
+}
+
+function irrM(cfs) {
+  let lo = -0.99, hi = 1.0;
+  const npv = r => cfs.reduce((s, c, i) => s + c / Math.pow(1 + r, i), 0);
+  if (npv(lo) * npv(hi) > 0) return NaN;
+  for (let i = 0; i < 200; i++) { const mid = (lo + hi) / 2; if (npv(lo) * npv(mid) <= 0) hi = mid; else lo = mid; }
+  return Math.pow(1 + (lo + hi) / 2, 12) - 1;
+}
+
+function engine(p) {
+  const P = p.price, A = AREA;
+  const start = [p.startY, p.startM]; // completion month (rent apportioned from here)
+  const acq = P * p.acqPct, vat = P * p.vatPct;
+  const sc = p.scAed; // AED / yr (JLL schedule)
+  // months owned: m = 1..N, month m = calendar start + (m-1)
+  const kStart = start[0] * 12 + start[1];
+  const kEnd = LEASE_END[0] * 12 + LEASE_END[1];
+  const leaseMonths = kEnd - kStart + 1;
+  const saleM = leaseMonths + p.void;
+  const kVal = 2026 * 12 + 10; // today's rate as of Nov 2026
+  const growYrs = (kStart + saleM - kVal) / 12;
+  const exitPsmSale = p.exitPsm * Math.pow(1 + (p.growth || 0), growYrs);
+  const exitGross = exitPsmSale * A;
+  const exitNet = exitGross * (1 - p.dispPct) - p.capex;
+  const cf = new Array(saleM + 1).fill(0), rows = [];
+  cf[0] = -(P + acq + vat + p.dd);
+  let totRent = 0, totSc = 0;
+  for (let m = 1; m <= saleM; m++) {
+    const k = kStart + m - 1, y = Math.floor(k / 12), mo = k % 12;
+    const rent = rentFor(y, mo) / 12;
+    const scm = p.scLandlord ? sc / 12 : (rent > 0 ? 0 : sc / 12);
+    let c = rent - scm;
+    if (m === p.vatM) c += vat;
+    if (m === saleM) c += exitNet;
+    cf[m] = c; totRent += rent; totSc += scm;
+    rows.push({ m, y, mo, rent, sc: scm, vat: m === p.vatM ? vat : 0, exit: m === saleM ? exitNet : 0, cf: c });
+  }
+  const equity = -cf[0];
+  const projIrr = irrM(cf);
+  const dist = cf.slice(1).reduce((s, c) => s + Math.max(c, 0), 0) ;
+  const projProfit = cf.reduce((s, c) => s + c, 0);
+  // LP waterfall: LP funds 100%, 8% compounded pref on outstanding balance, then split
+  let B = equity, lp = [-equity], gp = [0];
+  const g = Math.pow(1 + p.pref, 1 / 12);
+  for (let m = 1; m <= saleM; m++) {
+    B *= g; let d = cf[m];
+    if (d < 0) { B += -d; lp.push(d); gp.push(0); continue; }
+    if (!p.promote) { lp.push(d); gp.push(0); continue; }
+    const toLp = Math.min(d, B); B -= toLp; const rem = d - toLp;
+    lp.push(toLp + rem * p.lpSplit); gp.push(rem * (1 - p.lpSplit));
+  }
+  const lpDist = lp.slice(1).reduce((s, c) => s + Math.max(c, 0), 0);
+  const lpIrr = irrM(lp);
+  const gpTotal = gp.reduce((s, c) => s + c, 0);
+  return {
+    equity, acq, vat, sc, leaseMonths, saleM, holdYrs: saleM / 12, exitGross, exitNet,
+    totRent, totSc, projIrr, projMult: (equity + projProfit) / equity, projProfit,
+    lpIrr, lpMult: lpDist / equity, lpProfit: lpDist - equity, lpDist, gpTotal,
+    entryPsm: P / A, inPlaceYield: rentFor(start[0], start[1]) / P,
+    uplift: exitGross / P - 1, exitPsmSale, growYrs, rows, cf,
+  };
+}
+
+const BASE = {
+  price: 34000000, startY: 2027, startM: 0, acqPct: 0.04, vatPct: 0.05, vatM: 3, dd: 150000,
+  scAed: 272988, scLandlord: true, exitPsm: 21429, dispPct: 0, capex: 0, void: 0, growth: 0,
+  pref: 0.08, lpSplit: 0.70, promote: false,
+};
+
+
+const $ = id => document.getElementById(id);
+const M = n => (n / 1e6).toFixed(1) + 'M';
+const A0 = n => Math.round(n).toLocaleString('en-US');
+const AN = n => Math.round(n) < 0 ? '(' + A0(-n) + ')' : A0(n);
+const P1 = x => isFinite(x) ? (x * 100).toFixed(1) + '%' : 'n/a';
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const state = { ...BASE };
+
+function readUI() {
+  state.price = +$('price').value * 1e6;
+  state.exitPsm = +$('exitPsm').value * 1e6 / AREA;
+  state.void = +$('void').value;
+  const [y, m] = $('start').value.split('-').map(Number); state.startY = y; state.startM = m;
+  state.scAed = +$('scAed').value;
+  state.scLandlord = $('scLandlord').value === '1';
+  state.capex = +$('capex').value;
+  state.growth = +$('growth').value;
+}
+function initUI() {
+  $('price').value = BASE.price / 1e6; $('exitPsm').value = (BASE.exitPsm * AREA / 1e6).toFixed(1);
+  $('void').value = BASE.void; $('start').value = '2027-0'; $('scAed').value = BASE.scAed;
+  $('scLandlord').value = '1'; $('capex').value = 0; $('growth').value = '0';
+  document.querySelectorAll('input,select').forEach(e => e.addEventListener('input', () => { readUI(); render(); }));
+}
+function heat(v) { if (!isFinite(v)) return 'h0'; return v < 0.06 ? 'h0' : v < 0.10 ? 'h1' : v < 0.14 ? 'h2' : v < 0.18 ? 'h3' : 'h4'; }
+function solve(fn, lo, hi, target) { for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (fn(mid) < target) lo = mid; else hi = mid; } return (lo + hi) / 2; }
+
+function render() {
+  const r = engine(state);
+  $('vPrice').textContent = 'AED ' + M(state.price);
+  $('vExit').textContent = 'AED ' + M(state.exitPsm * AREA);
+  $('vVoid').textContent = state.void;
+  $('vGrow').textContent = state.growth ? (state.growth * 100).toFixed(0) + '% p.a.' : 'Flat';
+  $('vStart').textContent = MON[state.startM] + ' ' + state.startY;
+  $('vSc').textContent = A0(r.sc) + ' (' + (r.sc / (AREA * 10.7639)).toFixed(1) + '/sq ft)';
+  $('vScP').textContent = state.scLandlord ? 'Owner' : 'Tenant';
+  $('vCapex').textContent = 'AED ' + M(state.capex);
+
+  $('kEq').textContent = 'AED ' + M(r.equity); $('kEqS').textContent = 'price + 4% fees + 5% VAT + DD';
+  $('kIrr').textContent = P1(r.projIrr);
+  $('kMult').textContent = r.projMult.toFixed(2) + 'x'; $('kHold').textContent = r.holdYrs.toFixed(2) + '-year hold';
+  $('kProfit').textContent = 'AED ' + M(r.projProfit);
+  { const eqx0 = r.equity - r.vat; let nr = 0, nm = 0; r.rows.forEach(x => { if (x.rent > 0) { nr += x.rent - x.sc; nm++; } });
+    $('kLp').textContent = P1(nr / eqx0 * 12 / nm); $('kLpS').textContent = 'avg p.a. over ' + nm + ' lease months'; }
+  $('kUp').textContent = M(state.price) + ' > ' + M(r.exitGross);
+  $('kUpS').textContent = '+' + (r.uplift * 100).toFixed(1) + '% gross value uplift';
+
+  const netRent = r.totRent - r.totSc;
+  const allIn = state.price * (1 + state.acqPct) + state.dd;
+  const ro = engine({ ...state, exitPsm: allIn / AREA, dispPct: 0, capex: 0, growth: 0 });
+  const gain = r.exitNet - (state.price * (1 + state.acqPct) + state.dd);
+  $('verdict').innerHTML = `At AED ${M(state.price)} the investor earns AED ${M(netRent)} net rent and AED ${M(gain)} on the vacant sale above all-in cost over ${r.holdYrs.toFixed(1)} years: <b>${P1(r.projIrr)} IRR, ${r.projMult.toFixed(2)}x</b>. Rent alone gives ${P1(ro.projIrr)} IRR; the sale gain above all-in cost adds ${((r.projIrr - ro.projIrr) * 100).toFixed(1)}pp on top.`;
+
+  // Return stack
+  const eqx = r.equity - r.vat, yy = {};
+  r.rows.forEach(x => { if (x.rent > 0) { const o = yy[x.y] || (yy[x.y] = { n: 0, net: 0 }); o.n++; o.net += x.rent - x.sc; } });
+  let tc = '<tr><th>Year (rent months)</th><th>Net rent</th><th>Cash yield p.a.</th></tr>', nsum = 0, msum = 0;
+  Object.keys(yy).forEach(y => { nsum += yy[y].net; msum += yy[y].n; tc += `<tr><td>${y} (${yy[y].n} mo)</td><td>${A0(yy[y].net)}</td><td>${P1(yy[y].net / eqx * 12 / yy[y].n)}</td></tr>`; });
+  tc += `<tr class="tot"><td>Lease period (${msum} mo)</td><td>${A0(nsum)}</td><td>${P1(nsum / eqx * 12 / msum)}</td></tr>`;
+  $('coc').innerHTML = tc;
+  const up = r.projIrr - ro.projIrr;
+  $('stack').innerHTML = `<tr><th>Layer</th><th>IRR</th><th>Profit AED</th><th>Multiple</th></tr>
+   <tr><td>1. Rent, all equity back (AED ${M(allIn)})</td><td>${P1(ro.projIrr)}</td><td>${A0(ro.projProfit)}</td><td>${ro.projMult.toFixed(2)}x</td></tr>
+   <tr><td>2. + Sale gain above all-in cost (AED ${M(r.exitGross)}${state.growth ? ' incl. ' + (state.growth*100).toFixed(0) + '% p.a. growth' : ', flat'}, no sell-side fees)</td><td>+${(up * 100).toFixed(1)}pp</td><td>+${A0(r.projProfit - ro.projProfit)}</td><td>+${(r.projMult - ro.projMult).toFixed(2)}x</td></tr>
+   <tr class="tot"><td>Total net to investor</td><td>${P1(r.projIrr)}</td><td>${A0(r.projProfit)}</td><td>${r.projMult.toFixed(2)}x</td></tr>`;
+  const W = 480, sc2 = W / Math.max(r.projIrr, 0.01), w1 = Math.max(0, ro.projIrr) * sc2, w2 = Math.max(0, up) * sc2;
+  $('stackSvg').innerHTML = `<rect x="20" y="20" width="${w1}" height="34" fill="#4A7FB5"/><rect x="${20 + w1}" y="20" width="${w2}" height="34" fill="#00ACC1"/>
+   <text x="${20 + w1 / 2}" y="42" text-anchor="middle" font-size="12" fill="#fff" font-weight="600">Rent ${P1(ro.projIrr)}</text>
+   <text x="${20 + w1 + w2 / 2}" y="42" text-anchor="middle" font-size="12" fill="#fff" font-weight="600">Sale +${(up * 100).toFixed(1)}pp</text>
+   <text x="${20 + w1 + w2}" y="74" text-anchor="end" font-size="12" fill="#0D3B5C" font-weight="700">Total ${P1(r.projIrr)}</text>`;
+
+  // S&U
+  $('su').innerHTML = `<tr><th>Uses</th><th>AED</th></tr>
+   <tr><td class="lab">Purchase price</td><td>${A0(state.price)}</td></tr>
+   <tr><td class="lab">Transfer 2% + agency 2% (JLL)</td><td>${A0(r.acq)}</td></tr>
+   <tr><td class="lab">VAT 5% (recovered month ${state.vatM})</td><td>${A0(r.vat)}</td></tr>
+   <tr><td class="lab">Legal / technical diligence</td><td>${A0(state.dd)}</td></tr>
+   <tr class="tot"><td>Total equity (all-equity, unlevered)</td><td>${A0(r.equity)}</td></tr>
+   <tr><td class="lab">In-place gross yield on price</td><td>${P1(r.inPlaceYield)}</td></tr>
+   <tr><td class="lab">Net yield on equity ex-VAT, yr 1</td><td>${P1((3100000 - (state.scLandlord ? r.sc : 0)) / (r.equity - r.vat))}</td></tr>`;
+  $('exitT').innerHTML = `<tr><th>Exit (vacant possession)</th><th>AED</th></tr>
+   <tr><td class="lab">Lease expiry</td><td>31 Jul 2029</td></tr>
+   <tr><td class="lab">Sale closes (after ${state.void}-month void)</td><td>month ${r.saleM}</td></tr>
+   <tr><td class="lab">Today's vacant value (Nov 2026)</td><td>${A0(state.exitPsm * AREA)}</td></tr>
+   <tr><td class="lab">Growth ${state.growth ? (state.growth*100).toFixed(0)+'% p.a. x ' + r.growYrs.toFixed(2) + ' yrs' : 'none'}</td><td>${A0(r.exitGross)}</td></tr>
+   <tr><td class="lab">Vacant value at sale</td><td>${A0(r.exitGross)}</td></tr>
+   <tr><td class="lab">Disposal costs (${(state.dispPct*100).toFixed(0)}% - buyer pays)</td><td class="neg">(${A0(r.exitGross * state.dispPct)})</td></tr>
+   <tr><td class="lab">Capex / reinstatement</td><td class="neg">(${A0(state.capex)})</td></tr>
+   <tr class="tot"><td>Net sale proceeds</td><td>${A0(r.exitNet)}</td></tr>
+   `;
+
+  // Annual CF
+  const yrs = {};
+  r.rows.forEach(x => { const y = yrs[x.y] || (yrs[x.y] = { n: 0, rent: 0, sc: 0, vat: 0, exit: 0, cf: 0 }); y.n++; y.rent += x.rent; y.sc += x.sc; y.vat += x.vat; y.exit += x.exit; y.cf += x.cf; });
+  const ys = Object.keys(yrs);
+  let h = '<tr><th>AED</th><th>Completion</th>' + ys.map(y => `<th>${y} (${yrs[y].n} mo)</th>`).join('') + '<th>Total</th></tr>';
+  const line = (lab, k, sign, c0) => { let t = c0 || 0; const cells = ys.map(y => { t += yrs[y][k] * sign; return `<td>${AN(yrs[y][k] * sign)}</td>`; }).join(''); return `<tr><td>${lab}</td><td>-</td>${cells}<td>${AN(t)}</td></tr>`; };
+  h += `<tr><td>Purchase, costs, VAT, DD</td><td>(${A0(r.equity)})</td>${ys.map(() => '<td>-</td>').join('')}<td>(${A0(r.equity)})</td></tr>`;
+  h += line('Contracted rent', 'rent', 1);
+  h += line('Service charge (owner)', 'sc', -1);
+  h += line('VAT recovery', 'vat', 1);
+  h += line('Net sale proceeds', 'exit', 1);
+  let cum = -r.equity; h += `<tr class="tot"><td>Net cash flow</td><td>(${A0(r.equity)})</td>${ys.map(y => `<td>${AN(yrs[y].cf)}</td>`).join('')}<td>${AN(r.projProfit)}</td></tr>`;
+  h += `<tr><td>Cumulative</td><td>(${A0(r.equity)})</td>${ys.map(y => { cum += yrs[y].cf; return `<td>${AN(cum)}</td>`; }).join('')}<td></td></tr>`;
+  $('cfT').innerHTML = h;
+
+  // Bridge SVG
+  const items = [
+    ['Equity in', r.equity, 'base'], ['Net rent', netRent, 'up'],
+    ['Price gain', r.exitGross - state.price, 'up'], ['Costs in/out', -(r.acq + state.dd + r.exitGross * state.dispPct + state.capex), 'down'],
+    ['Cash back to investor', r.equity + r.projProfit, 'base']];
+  const max = Math.max(r.equity + netRent + Math.max(0, r.exitGross - state.price), r.equity + r.projProfit) * 1.08;
+  const H = 230, top = 30, bw = 120, gap = 60, y = v => top + H - v / max * H;
+  let s = '', run = 0;
+  items.forEach((it, i) => {
+    const x = 60 + i * (bw + 90); let y0, y1, col;
+    if (it[2] === 'base') { y0 = 0; y1 = it[1]; col = '#4A7FB5'; run = it[1]; }
+    else if (it[1] >= 0) { y0 = run; y1 = run + it[1]; run = y1; col = '#00ACC1'; }
+    else { y0 = run + it[1]; y1 = run; run = y0; col = '#F5B731'; }
+    s += `<rect x="${x}" y="${y(y1)}" width="${bw}" height="${Math.max(1, y(y0) - y(y1))}" fill="${col}" rx="2"/>`;
+    s += `<text x="${x + bw / 2}" y="${y(y1) - 6}" text-anchor="middle" font-size="13" font-weight="600" fill="#0D3B5C">${(it[1] < 0 ? '-' : '') + M(Math.abs(it[1]))}</text>`;
+    s += `<text x="${x + bw / 2}" y="${top + H + 20}" text-anchor="middle" font-size="12" fill="#6E7B8B">${it[0]}</text>`;
+  });
+  $('bridge').innerHTML = s;
+
+  // Sensitivities
+  const prices = [32, 33, 34, 35, 36, 37, 38], bp = state.price / 1e6, cur = r.exitGross;
+  const vals = []; for (let v = 36; v <= 48; v++) vals.push(v * 1e6);
+  if (!vals.some(v => Math.abs(v - cur) < 1)) vals.push(cur); vals.sort((a, b) => a - b);
+  const at = (v, o) => engine({ ...state, ...o, growth: 0, exitPsm: v / AREA }).projIrr;
+  let t = '<tr><th>Exit value AED / Price</th>' + prices.map(p => `<th>${p}M</th>`).join('') + '</tr>';
+  vals.forEach(v => { const isC = Math.abs(v - cur) < 1; t += `<tr><th>${isC ? M(v) + ' *' : (v / 1e6).toFixed(1) + 'M'}</th>` + prices.map(p => { const x = at(v, { price: p * 1e6 }); return `<td class="${heat(x)}${isC && Math.abs(p - bp) < 0.01 ? ' base' : ''}">${P1(x)}</td>`; }).join('') + '</tr>'; });
+  $('s1').innerHTML = t + `<tr><td colspan="8" class="note" style="text-align:left">* current case exit value. Rows are total sale price at lease end.</td></tr>`;
+  const voids = [0, 3, 6, 9, 12];
+  t = '<tr><th>Exit value AED / Void</th>' + voids.map(v => `<th>${v} mo</th>`).join('') + '</tr>';
+  vals.forEach(v => { const isC = Math.abs(v - cur) < 1; t += `<tr><th>${isC ? M(v) + ' *' : (v / 1e6).toFixed(1) + 'M'}</th>` + voids.map(vd => { const x = at(v, { void: vd }); return `<td class="${heat(x)}${isC && vd === state.void ? ' base' : ''}">${P1(x)}</td>`; }).join('') + '</tr>'; });
+  $('s2').innerHTML = t;
+
+  const targets = [0, 0.08, 0.12, 0.15, 0.20];
+  t = '<tr><th>Target IRR</th><th>Today\'s vacant value needed</th></tr>';
+  targets.forEach(tg => { const e = solve(x => engine({ ...state, exitPsm: x }).projIrr, 5000, 60000, tg); t += `<tr><td>${P1(tg)}</td><td>AED ${M(e * AREA)}</td></tr>`; });
+  $('be').innerHTML = t;
+  t = '<tr><th>Target IRR</th><th>Max price</th><th>vs guide 34M</th></tr>';
+  targets.slice(1).forEach(tg => { const p = solve(x => -engine({ ...state, price: x }).projIrr, 15e6, 50e6, -tg); t += `<tr><td>${P1(tg)}</td><td>AED ${M(p)}</td><td>${((p / 34e6 - 1) * 100).toFixed(1)}%</td></tr>`; });
+  $('mp').innerHTML = t;
+}
+initUI(); readUI(); render();
+</script></body></html>
