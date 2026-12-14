@@ -101,6 +101,7 @@ body{background:#fff}
 .card.click:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 th br+span{font-size:10px}
 @media (max-width:600px){.kpis .wrap{grid-template-columns:repeat(2,1fr)}.cards,.conv{grid-template-columns:1fr}h1{font-size:20px}}
+#tFund td:first-child,#tFund th:first-child{white-space:nowrap;position:sticky;left:0;background:#fff;z-index:1}#tFund th:first-child{background:var(--navy2)}#tFund tr.tot td:first-child{background:inherit}
 </style>
 </head>
 <body>
@@ -287,6 +288,12 @@ th br+span{font-size:10px}
 
 <section class="sec"><h2>Investor Cash Flow &amp; Operator Compensation (AED)</h2><div class="body">
   <div class="tscroll"><table id="tCf"></table></div>
+</div></section>
+
+<section class="sec"><h2>Monthly Funding Schedule - Signing to January 2028 (AED)</h2><div class="body">
+  <div class="kpis" id="fKpi" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px"></div>
+  <div class="tscroll"><table id="tFund" style="font-size:12.5px"></table></div>
+  <p class="note" id="fundNote"></p>
 </div></section>
 
 <section class="sec"><h2>Sensitivity - Investor IRR</h2><div class="body">
@@ -493,6 +500,43 @@ const $=id=>document.getElementById(id);
 const neg=n=>{n=Math.round(n)||0;return n<0?'('+fmt(-n)+')':fmt(n);};
 const scName=d=>d<0?'Phase 1 only':d===12?'Base: handover Jan 2028':'Early handover '+dtS(1+d);
 
+function fundSched(R,p){
+  const hesc=p.hesc/100, inv=p.payer!=='op', M=[];for(let m=-1;m<=13;m++)M.push(m);
+  const rentP=(P,m)=>{if(!P.active||m<P.hm+p.free||m>p.term*12)return 0;return p.hr*P.sqm*Math.pow(1+hesc,Math.floor((m-1)/12))/12;};
+  const keys=['brok','hlb','cons','fom','sales','legal','fit','sec','rent','opx','fee','comm','rev'];
+  const rows={};keys.forEach(k=>rows[k]=M.map(()=>0));
+  const map={'Brokerage':'brok','Lease broker':'hlb','Consultant':'cons','Project mgmt':'fom','Sales':'sales'};
+  M.forEach((m,i)=>{
+    R.sched.forEach(s=>{if(s.m===m&&(s.who==='Lease broker'||inv))rows[map[s.who]||'cons'][i]-=s.amt;});
+    if(m===1)rows.legal[i]-=p.key;
+    R.ph.forEach(P=>{if(P.active&&m>=P.hm&&m<P.hm+p.fit)rows.fit[i]-=(P.capex+P.vat)/p.fit;});
+    R.secL.forEach(s=>{if(s.m===m)rows.sec[i]-=s.cash;});
+    if(m>=1){
+      R.ph.forEach(P=>{const rs=P.hm+p.free,L=Math.floor((m-1)/12);if(m===rs||((m-1)%12===0&&m>rs)){let t=0;for(let k=L*12+1;k<=L*12+12;k++)t+=rentP(P,k);rows.rent[i]-=t;}});
+      const r=R.rows[m-1];rows.opx[i]-=r.sc+r.lic+r.acct+r.bg+r.core;rows.fee[i]-=r.fee;rows.comm[i]-=r.comm;rows.rev[i]+=r.rev;}
+  });
+  const net=M.map((m,i)=>keys.reduce((a,k)=>a+rows[k][i],0));
+  let c=0;const cum=net.map(v=>c+=v);
+  let pk=0,pkm=M[0];cum.forEach((v,i)=>{if(-v>pk){pk=-v;pkm=M[i];}});
+  const pre=cum.slice(0,M.indexOf(13));let pk1=0,pk1m=M[0];pre.forEach((v,i)=>{if(-v>pk1){pk1=-v;pk1m=M[i];}});
+  return {M,rows,net,cum,pk,pkm,pk1,pk1m,dec27:-cum[M.indexOf(12)],jan28:-net[M.indexOf(13)]};
+}
+function renderFund(R,p){
+  const F=fundSched(R,p), ml=m=>{const t=m-1;return MON[((t%12)+12)%12]+' '+String(2027+Math.floor(t/12)).slice(2);};
+  const kp=(l,v,sub)=>'<div style="background:#F4F6F8;border-radius:6px;padding:12px 14px"><div style="font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">'+l+'</div><div style="font-size:22px;font-weight:700;color:#051C2C;margin-top:4px">'+fm(v)+'</div><div style="font-size:11.5px;color:var(--muted);margin-top:2px">'+sub+'</div></div>';
+  $('fKpi').innerHTML=kp('Peak cumulative funding',F.pk,'reached '+ml(F.pkm))+kp('Funded by end of phase 1 fit-out',F.pk1,'highest point before Jan 2028 ('+ml(F.pk1m)+')')+kp('Cumulative to Dec 2027',F.dec27,'equals the year-0 capital call')+kp('Needed in Jan 2028',F.jan28,'security + year-2 rent in advance');
+  const hdr='<tr><th>AED</th>'+F.M.map(m=>'<th>'+ml(m)+'</th>').join('')+'<th>Total</th></tr>';
+  const L=[['brok','Brokerage fee'],['hlb','Head-lease broker'],['cons','Pre-launch &amp; launch consulting'],['fom','Fit-out management fee'],['legal','Legal, licence set-up &amp; key money'],['fit','Fit-out incl. VAT'],['sec','Security deposit (cash part)'],['rent','Head rent paid in advance'],['opx','Operating costs'],['fee','Management fee (operator)'],['comm','Leasing commissions'],['sales','Performance-based sales expenses'],['rev','Net revenue']];
+  const z=v=>Math.abs(v)<0.5?'-':neg(v);
+  const row=(lab,a,cls='')=>'<tr class="'+cls+'"><td>'+lab+'</td>'+a.map(v=>'<td>'+z(v)+'</td>').join('')+'<td>'+neg(a.reduce((x,y)=>x+y,0))+'</td></tr>';
+  let h=hdr;L.forEach(([k,l])=>{if(F.rows[k].some(v=>Math.abs(v)>0.5))h+=row(l,F.rows[k]);});
+  h+=row('Net cash flow',F.net,'tot');
+  h+='<tr class="mut"><td>Cumulative</td>'+F.cum.map(v=>'<td>'+neg(v)+'</td>').join('')+'<td></td></tr>';
+  h+='<tr class="hl"><td>Cash to fund in month</td>'+F.net.map(v=>'<td>'+(v<0?fmt(Math.round(-v)):'-')+'</td>').join('')+'<td>'+fmt(Math.round(F.net.reduce((a,v)=>a+(v<0?-v:0),0)))+'</td></tr>';
+  $('tFund').innerHTML=h;
+  $('fundNote').textContent='Cash out of the investor by calendar month, from contract signing (Nov 2026) to the first rent date of lease year 2 (Jan 2028); outflows in brackets. Head rent is paid in advance per the LOI: the first payment on the rent start after the rent-free period covers the rest of lease year 1, then each 15 January for the full year. Fit-out is spread evenly over the fit-out months (contractor terms are usually more front-loaded); fit-out VAT is recovered after this window. The security deposit is due from 15 January 2028'+(p.secForm==='bg'?'; under the bank guarantee only the cash margin is shown':'')+'. Leasing commissions are spread monthly. The Dec 2027 cumulative matches the year-0 capital call in the returns; January 2028 is the single largest month because the security and a full year of rent in advance fall on the same date.';
+}
+
 function render(){
   const R=engine(S), p=S;
   const P1=R.ph[0], P2=R.ph[1];
@@ -613,6 +657,7 @@ function render(){
    if(p.secForm==='bg') oth.splice(2,0,['Bank guarantee fee','',R.secAmt*p.secFee/100/12,p.secFee+'% a year on the guarantee, from Jan 2028']);
    oth.forEach(o=>{h+='<tr><td>'+o[0]+'</td><td>-</td><td>-</td><td>-</td><td>'+fmt(o[2])+'</td><td>'+fmt(o[2]*12)+'</td><td style="text-align:left;white-space:normal;color:var(--muted)">'+o[3]+'</td></tr>';});
    $('tCore').innerHTML=h;
+   renderFund(R,p);
    $('coreNote').textContent='Core budget from the Sky Tower Floor 38 operating plan (AED '+fmt(FIX.coreRef)+' a month for a 23,000 sq ft floor), scaled to floor 24 by area: AED '+fmt(ca)+' a month for phase 1 and AED '+fmt(cb)+' for phase 2 at 2027 prices. Staff, IT and cleaning (AED 53,500 a month on the reference floor) are paid for the two months before each phase opens. In lease year '+(R.sy+1)+', the first fully stabilised year, core operating costs are '+fm(yS.core)+' and total operating costs including head rent and the management fee are '+fm(yS.opex+yS.fee)+', against net revenue of '+fm(yS.rev)+'.';}
   // ops table
   const yrs=R.years;
