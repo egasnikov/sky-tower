@@ -275,6 +275,9 @@ th br+span{font-size:10px}
 <section class="sec"><h2>Operating Build-Up (AED, lease years)</h2><div class="body">
   <div class="tscroll"><table id="tOps"></table></div>
   <p class="note">Lease years run from the phase 1 handover on 15 January (Y1 = 15 Jan 2027 - 14 Jan 2028). Each phase carries its own fit-out period (head rent after its rent-free months and pre-opening payroll with no revenue) and its own occupancy ramp. Leasing commissions of 10% of contracted annual rent fall in each phase's trading years when member leases originate or renew (3-year cycle). Core operating costs (payroll, utilities, pantry, maintenance, insurance) are the Sky Tower Floor 38 budget scaled to each phase's area from its opening, escalating 3% a year.</p>
+  <div class="galsub" style="margin-top:22px">Operating cost budget - what sits in each cost line</div>
+  <div class="tscroll"><table id="tCore"></table></div>
+  <p class="note" id="coreNote"></p>
 </div></section>
 
 <section class="sec grid2" style="display:grid">
@@ -351,7 +354,7 @@ const PH=[1,2].map(k=>{const us=UNITS.filter(x=>x.ph===k);const sqm=us.reduce((a
 const fmt2s=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const BASE={d2:12,acq:5,c1:200000,fom:300000,sup:250000,bon:1,wale:500000,payer:'inv',hr:2000,key:120000,brok:10,free:3,term:10,hesc:4,sc:0,dep:0,secM:8,secForm:'cash',secMargin:25,secFee:1.5,capex:550,fit:7,acct:3500,rent:3500,dens:70,occ:95,esc:5,split:70,fee:5,exit:0,exitY:5,eff:100};
 const FIX={cont:0,vat:0.05,mktPer:0,preopen:2,rampStart:0.60,rampStep:0.05,credit:0.01,
-  coreRef:105100,coreRefSqft:23000,payrollShare:53500/105100,opexEsc:0.03,licence:50000,comm:0.10,leaseYears:3};
+  coreRef:105100,coreRefSqft:23000,coreItems:[['Facility and operations manager',18000,'One full-time manager'],['Reception and hospitality',18000,'Two full-time staff, hosted reception'],['IT support',7500,'Hybrid on-site service contract'],['Cleaning',10000,'Daily contract cleaning'],['Electricity and water',24000,'Metered, dense occupation'],['Internet',5000,'Two enterprise-grade providers'],['Pantry, consumables and supplies',8400,'Hosted pantry, coffee, stationery'],['Maintenance and MEP servicing',8000,'Planned maintenance reserve'],['Insurance, accounting and administration',6200,'Property and liability cover, bookkeeping, audit']],payrollShare:53500/105100,opexEsc:0.03,licence:50000,comm:0.10,leaseYears:3};
 FIX.area=PH[0].sqm+PH[1].sqm; FIX.sqft=FIX.area*SQFT;
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const dt=m=>{const t=m-1, y=2027+Math.floor(t/12);return '15 '+MON[((t%12)+12)%12]+' '+y;};   // lease month m starts on this date
@@ -597,6 +600,20 @@ function render(){
     ['Occupancy ramp','60% at each phase opening, +5 pts a month to '+p.occ+'%'],['Core operating cost','AED '+fmt(P1.core+P2.core)+' a month at full floor (Floor 38 budget scaled; phase 1 '+fmt(P1.core)+', phase 2 '+fmt(P2.core)+')'],
     ['Operator terms',p.fee.toFixed(1)+'% of revenue + '+(100-p.split)+'% of NOI'],['Residual value',R.exitY?p.exit.toFixed(1)+'x NOI sale, year '+R.exitY:'none at lease expiry']
   ].map(u=>'<tr><td>'+u[0]+'</td><td style="text-align:left;white-space:normal">'+u[1]+'</td></tr>').join('');
+  // core cost breakdown
+  {const sh=(P,v)=>v/FIX.coreRef*P.core, act2=P2.active?1:0, yS=R.years[R.sy];
+   let h='<tr><th>Cost line</th><th>Reference budget / month (23,000 sq ft)</th><th>Phase 1 / month</th><th>Phase 2 / month</th><th>Full floor / month</th><th>Full floor / year</th><th style="text-align:left">Basis</th></tr>';
+   h+='<tr class="mut"><td colspan="7"><b>Core operating costs</b> - scaled to each phase\'s area from its opening, +3% a year</td></tr>';
+   FIX.coreItems.forEach(it=>{const a=sh(P1,it[1]), b=sh(P2,it[1])*act2; h+='<tr><td>'+it[0]+'</td><td>'+fmt(it[1])+'</td><td>'+fmt(a)+'</td><td>'+fmt(b)+'</td><td>'+fmt(a+b)+'</td><td>'+fmt((a+b)*12)+'</td><td style="text-align:left;white-space:normal;color:var(--muted)">'+it[2]+'</td></tr>';});
+   const ca=P1.core, cb=P2.core*act2;
+   h+='<tr class="tot"><td>Core operating costs</td><td>'+fmt(FIX.coreRef)+'</td><td>'+fmt(ca)+'</td><td>'+fmt(cb)+'</td><td>'+fmt(ca+cb)+'</td><td>'+fmt((ca+cb)*12)+'</td><td></td></tr>';
+   h+='<tr class="mut"><td colspan="7"><b>Other operating costs</b> - outside the core budget</td></tr>';
+   const oth=[['ADGM licence and regulatory fees','',FIX.licence/12,'Fixed, from lease start'],['Accounting, audit and tax top-up','',p.acct,'Outsourced bookkeeping, VAT returns, payroll, audit and tax return; +3% a year'],
+     ['Head rent','',p.hr*R.leasedSqm/12,'AED '+fmt(p.hr)+'/sqm incl. service charge, year 1 rate, +'+p.hesc+'% a year'],['Management fee (operator)','',yS.fee/12,p.fee+'% of revenue; stabilised year '+(R.sy+1)+' average'],['Leasing commissions','',yS.comm/12,'10% of annual member rent at signing and each 3-year renewal; year '+(R.sy+1)+' average']];
+   if(p.secForm==='bg') oth.splice(2,0,['Bank guarantee fee','',R.secAmt*p.secFee/100/12,p.secFee+'% a year on the guarantee, from Jan 2028']);
+   oth.forEach(o=>{h+='<tr><td>'+o[0]+'</td><td>-</td><td>-</td><td>-</td><td>'+fmt(o[2])+'</td><td>'+fmt(o[2]*12)+'</td><td style="text-align:left;white-space:normal;color:var(--muted)">'+o[3]+'</td></tr>';});
+   $('tCore').innerHTML=h;
+   $('coreNote').textContent='Core budget from the Sky Tower Floor 38 operating plan (AED '+fmt(FIX.coreRef)+' a month for a 23,000 sq ft floor), scaled to floor 24 by area: AED '+fmt(ca)+' a month for phase 1 and AED '+fmt(cb)+' for phase 2 at 2027 prices. Staff, IT and cleaning (AED 53,500 a month on the reference floor) are paid for the two months before each phase opens. In lease year '+(R.sy+1)+', the first fully stabilised year, core operating costs are '+fm(yS.core)+' and total operating costs including head rent and the management fee are '+fm(yS.opex+yS.fee)+', against net revenue of '+fm(yS.rev)+'.';}
   // ops table
   const yrs=R.years;
   const hdr='<tr><th>Lease year</th>'+yrs.map((t,i)=>'<th>Y'+(i+1)+'<br><span style="font-weight:400;opacity:.75">'+(2027+i)+'</span></th>').join('')+'<th>Total</th></tr>';
