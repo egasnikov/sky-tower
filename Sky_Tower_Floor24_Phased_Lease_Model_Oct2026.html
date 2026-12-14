@@ -214,10 +214,10 @@ th br+span{font-size:10px}
   <div class="ctl"><div class="row"><label>Fit-out Management Fee (lump sum)</label><span class="val" id="vFom"></span></div>
     <input type="range" id="iFom" min="0" max="600000" step="10000" value="300000">
     <div class="hint">Project management of design, fit-out and opening. Replaces the fit-out contingency. Paid in one sum on 15 Jan 2027, at the start of fit-out.</div></div>
-  <div class="ctl"><div class="row"><label>Performance-based Sales Expenses</label><span class="val" id="vBon"></span></div>
+  <div class="ctl"><div class="row"><label>Performance-based Sales Expenses (total)</label><span class="val" id="vBon"></span></div>
     <div class="seg" id="segBon" style="grid-template-columns:repeat(2,1fr)"><button data-v="1" class="on">Include</button><button data-v="0">Exclude</button></div>
     <div class="hint" id="hBon"></div></div>
-  <div class="ctl"><div class="row"><label>Lease-term (WALE) Tier</label><span class="val" id="vWale"></span></div>
+  <div class="ctl"><div class="row"><label>of which lease-term (WALE) part</label><span class="val" id="vWale"></span></div>
     <div class="seg" id="segWale" style="grid-template-columns:repeat(3,1fr)"><button data-v="0">&lt;24 mo</button><button data-v="300000">24-30 mo</button><button data-v="500000" class="on">30+ mo</button></div>
     <div class="hint">Paid on the weighted average lease term of member leases signed by opening + 3 months: none below 24 months, 300,000 at 24-30 months, 500,000 at 30+ months. A 36-month minimum lease term in the first months puts it in the top tier. Paid in 4 quarterly instalments, months 13-24 after opening.</div></div>
   <div class="ctl"><div class="row"><label>Fees Paid By</label><span class="val" id="vPayer"></span></div>
@@ -541,8 +541,8 @@ function render(){
   const gAcq=sumIf(s=>s.cap), gBon=sumIf(s=>/Performance-based/.test(s.item)), gFix=R.advTot-gAcq-gBon;
   $('vAcq').textContent=p.acq.toFixed(1)+'% = '+fm(p.acq/100*p.hr*R.leasedSqm); $('hAcq').textContent='Brokerage for originating and structuring the floor 24 lease: '+p.acq+'% of each phase\'s first-year head rent, on top of the head-lease broker\'s '+p.brok+'%. Paid ahead of signing: '+fm(P1.yr1Rent*p.acq/100)+' (phase 1) in November 2026 and '+fm(P2.yr1Rent*p.acq/100)+' (phase 2) in December 2026.';
   $('vC1').textContent=fm(p.c1); $('vFom').textContent=fm(p.fom); $('vSup').textContent=fm(p.sup); $('hSup').textContent='Broker campaign, pre-leasing, lease structuring and the first month after opening ('+dt(P1.open)+'). Paid in one sum on '+dt(2)+', at the start of the launch period.';
-  $('vBon').textContent=p.bon?fm(gBon):'excluded'; $('hBon').textContent='Paid only on leasing results. Occupancy component up to 550,000 for 95% of desks under signed leases 2 months after opening, fixed pro rata at that date: the model ramp gives '+pct(R.ctrlOcc,0)+' on '+dt(P1.open+2)+'. Plus the lease-term component below. Conditions: 90% occupancy at opening + 3 months, WALE 24+ months, 70% of leases 36+ months, rents at least 90% of model.';
-  $('vWale').textContent=p.wale?fm(p.wale):'none'; $('vPayer').textContent=p.payer==='op'?'Operator':'Investor';
+  $('vBon').textContent=p.bon?fm(gBon):'excluded'; $('hBon').textContent='Paid only on leasing results. Total = occupancy part '+fm(p.bon?550000*Math.min(1,R.ctrlOcc/0.95):0)+' + lease-term part '+fm(p.bon?p.wale:0)+'. Occupancy part: up to 550,000 for 95% of desks under signed leases 2 months after opening, fixed pro rata at that date - the model ramp gives '+pct(R.ctrlOcc,0)+' on '+dt(P1.open+2)+'. Lease-term part: set below. Conditions: 90% occupancy at opening + 3 months, WALE 24+ months, 70% of leases 36+ months, rents at least 90% of model.';
+  $('vWale').textContent=p.wale?fm(p.wale)+' (in total above)':'none'; $('vPayer').textContent=p.payer==='op'?'Operator':'Investor';
   $('advCards').innerHTML=[
     ['Total fees',fm(R.advTot),'paid by '+(R.invPays?'the investor':'the operator')],
     ['Brokerage fee',fm(gAcq),'5% of Y1 rent: phase 1 Nov 2026, phase 2 Dec 2026'],
