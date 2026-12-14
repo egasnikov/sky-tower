@@ -191,7 +191,7 @@ th br+span{font-size:10px}
     <div class="hint" id="hDens"></div></div>
   <div class="ctl"><div class="row"><label>Stabilised Occupancy</label><span class="val" id="vOcc"></span></div>
     <input type="range" id="iOcc" min="60" max="100" step="1" value="95">
-    <div class="hint">Each phase opens at 60% and climbs 5 pts a month to stabilisation. Break-even <span id="vBE"></span></div></div>
+    <div class="hint">Phase 1 opens at 60% and climbs 10 pts a month to this level; phase 2 opens at 100% from day one. Break-even <span id="vBE"></span></div></div>
   <div class="ctl"><div class="row"><label>Desk Rent Escalation</label><span class="val" id="vEsc"></span></div>
     <input type="range" id="iEsc" min="0" max="8" step="1" value="5">
     <div class="hint">Applied each trading year from the phase 1 opening; phase 2 sells off the same rate card. Sky Tower standard 5%.</div></div>
@@ -301,10 +301,10 @@ th br+span{font-size:10px}
   <div class="tscroll"><table class="sensi" id="sDesk"></table></div>
   <div class="grid2" style="margin-top:20px">
     <div><div class="galsub">Phase 2 handover delay vs desk rate</div><div class="tscroll"><table class="sensi" id="sDelayRate"></table></div></div>
-    <div><div class="galsub">Phase 2 handover delay vs stabilised occupancy</div><div class="tscroll"><table class="sensi" id="sDelayOcc"></table></div></div>
+    <div><div class="galsub">Phase 2 handover delay vs phase 1 stabilised occupancy</div><div class="tscroll"><table class="sensi" id="sDelayOcc"></table></div></div>
   </div>
   <div class="grid2" style="margin-top:20px">
-    <div><div class="galsub">Desk rate vs stabilised occupancy</div><div class="tscroll"><table class="sensi" id="sRentOcc"></table></div></div>
+    <div><div class="galsub">Desk rate vs phase 1 stabilised occupancy</div><div class="tscroll"><table class="sensi" id="sRentOcc"></table></div></div>
     <div><div class="galsub">Head rent vs desk rate</div><div class="tscroll"><table class="sensi" id="sHrRent"></table></div></div>
   </div>
   <div class="grid2" style="margin-top:20px">
@@ -348,7 +348,7 @@ th br+span{font-size:10px}
 </div></main>
 
 <footer><div class="wrap">
-  <b style="color:var(--navy)">Method and assumptions.</b> Monthly engine, six units on floor 24 of Sky Tower (2,146.44 sqm, 23,104 sq ft per title deeds), all of it rentable suite area and run as one serviced-office operation, taken in two phases on one direct head lease. Phase 1 - 2401, 2404, 2405, 2406 (1,518.60 sqm) - hands over on 15 January 2027 and starts the 10-year term. Phase 2 - 2402, 2403 (627.84 sqm) - hands over in January 2028 in the base case, after the sitting tenants vacate on 21 December 2027, with early handover options on 15 April, 15 July or 15 October 2027 if a release is negotiated, and expires with the main lease. Head rent AED 2,000/sqm in lease year 1 on all units, fixed 4% annual escalation on each 15 January anniversary with no rent review, 3 months rent-free from each phase's handover; service charge included in the head rent. No deposit at signing: security of 8 months' rent at the year 2 rate is provided on 15 January 2028 (phase 2 part at its handover if later), as a cash deposit (base) or a bank guarantee (cash margin and annual fee as set), and released at lease expiry (LOI, 10 December 2026). No compensation to any outgoing tenant. Fit-out AED 550/sq ft, 7 months per phase, with no contingency: a fit-out management fee of AED 300,000 covers project management of design, fit-out and opening; 5% VAT on fit-out recovered the following year. Legal and company set-up AED 120,000 once at signing; broker commission 10% of first-year head rent per phase, paid at each phase's handover; no separate launch marketing budget - launch marketing is delivered through the pre-launch consulting. Phase 1 costs are funded at closing; phase 2 fit-out, deposit, broker fee and marketing are called at the phase 2 handover. Two months of pre-opening personnel before phase 1 opens; phase 2 adds no staff. Each phase opens at 60% of capacity desks, rising 5 points a month to stabilisation; 1% credit loss. Capacity 70 sq ft of suite area per desk. Core operating costs follow the Sky Tower Floor 38 budget (AED 105,100 a month for 23,000 sq ft): personnel (manager and reception, AED 36,000 a month) is a fixed cost for the whole floor from two months before phase 1 opens, the same with or without phase 2; the variable lines (AED 69,100 a month) are scaled to each phase's area from its opening; 3% escalation; ADGM licence AED 50,000 a year. The core budget includes AED 6,200 a month for insurance, accounting and administration; a further AED 3,500 a month is added for outsourced accounting, VAT, audit and corporate tax from the lease start, escalating 3% a year. Leasing commission 10% of contracted annual rent on origination and each 3-year renewal. Operator: 5% management fee on collected revenue, shown as an operating cost directly after head rent, then a 70/30 investor/operator split of each year's positive NOI after fee (no loss carry-forward); the investor funds any negative year through a working-capital reserve sized at closing. Acquisition, launch and sales fees: brokerage fee 5% of each phase's first-year head rent (AED 214,644 for the full floor), on top of the head-lease broker's 10%, paid in December 2026 at signing (both phases); fit-out management fee AED 300,000 lump sum on 15 January 2027; pre-launch consulting AED 200,000 lump sum in December 2026; launch consulting AED 250,000 lump sum in February 2027; performance-based sales expenses - up to AED 550,000 pro rata to desks under signed leases 2 months after opening, and up to AED 500,000 on the weighted average lease term, paid quarterly in months 13-24 after opening; funded by the investor in the base case. Annual cash flows; returns are pre-tax and unlevered; no residual value at lease expiry.<br><br>
+  <b style="color:var(--navy)">Method and assumptions.</b> Monthly engine, six units on floor 24 of Sky Tower (2,146.44 sqm, 23,104 sq ft per title deeds), all of it rentable suite area and run as one serviced-office operation, taken in two phases on one direct head lease. Phase 1 - 2401, 2404, 2405, 2406 (1,518.60 sqm) - hands over on 15 January 2027 and starts the 10-year term. Phase 2 - 2402, 2403 (627.84 sqm) - hands over in January 2028 in the base case, after the sitting tenants vacate on 21 December 2027, with early handover options on 15 April, 15 July or 15 October 2027 if a release is negotiated, and expires with the main lease. Head rent AED 2,000/sqm in lease year 1 on all units, fixed 4% annual escalation on each 15 January anniversary with no rent review, 3 months rent-free from each phase's handover; service charge included in the head rent. No deposit at signing: security of 8 months' rent at the year 2 rate is provided on 15 January 2028 (phase 2 part at its handover if later), as a cash deposit (base) or a bank guarantee (cash margin and annual fee as set), and released at lease expiry (LOI, 10 December 2026). No compensation to any outgoing tenant. Fit-out AED 550/sq ft, 7 months per phase, with no contingency: a fit-out management fee of AED 300,000 covers project management of design, fit-out and opening; 5% VAT on fit-out recovered the following year. Legal and company set-up AED 120,000 once at signing; broker commission 10% of first-year head rent per phase, paid at each phase's handover; no separate launch marketing budget - launch marketing is delivered through the pre-launch consulting. Phase 1 costs are funded at closing; phase 2 fit-out, deposit, broker fee and marketing are called at the phase 2 handover. Two months of pre-opening personnel before phase 1 opens; phase 2 adds no staff. Phase 1 opens at 60% of capacity desks, rising 10 points a month to stabilisation (95% in the 4th month after opening); phase 2 opens pre-let at 100% from day one; 1% credit loss. Capacity 70 sq ft of suite area per desk. Core operating costs follow the Sky Tower Floor 38 budget (AED 105,100 a month for 23,000 sq ft): personnel (manager and reception, AED 36,000 a month) is a fixed cost for the whole floor from two months before phase 1 opens, the same with or without phase 2; the variable lines (AED 69,100 a month) are scaled to each phase's area from its opening; 3% escalation; ADGM licence AED 50,000 a year. The core budget includes AED 6,200 a month for insurance, accounting and administration; a further AED 3,500 a month is added for outsourced accounting, VAT, audit and corporate tax from the lease start, escalating 3% a year. Leasing commission 10% of contracted annual rent on origination and each 3-year renewal. Operator: 5% management fee on collected revenue, shown as an operating cost directly after head rent, then a 70/30 investor/operator split of each year's positive NOI after fee (no loss carry-forward); the investor funds any negative year through a working-capital reserve sized at closing. Acquisition, launch and sales fees: brokerage fee 5% of each phase's first-year head rent (AED 214,644 for the full floor), on top of the head-lease broker's 10%, paid in December 2026 at signing (both phases); fit-out management fee AED 300,000 lump sum on 15 January 2027; pre-launch consulting AED 200,000 lump sum in December 2026; launch consulting AED 250,000 lump sum in February 2027; performance-based sales expenses - up to AED 550,000 pro rata to desks under signed leases 2 months after opening, and up to AED 500,000 on the weighted average lease term, paid quarterly in months 13-24 after opening; funded by the investor in the base case. Annual cash flows; returns are pre-tax and unlevered; no residual value at lease expiry.<br><br>
   <b style="color:var(--navy)">Sources.</b> Unit areas: landlord title-deed schedule for floor 24, October 2026. Lease terms and cost basis: Sky Tower 1,065 sqm Lease Model, October 2026. Desk pricing: RICE Offices rate card, September 2026 (Sky Tower L25 Premium and L34 Business, 11 suites, ex-VAT), RICE Radiant pre-lease rate card; Centrum Sky Tower, The Executive Centre, Regus, Cloud Spaces public rate cards and Office Hub listings (Aug-Sep 2026). Market rents: Property Finder and Bayut Sky Tower office listings (Sep 2026); Cushman &amp; Wakefield Abu Dhabi Mid-Year 2026; Savills Abu Dhabi Q2 2026. Operating cost basis: Sky Tower Floor 38 operating budget and Deliverables model, July 2026; LOI for floor 24, December 2026. Model updated 14 December 2026. For the intended recipient only.
 </div></footer>
 
@@ -359,8 +359,8 @@ const UNITS=[{u:'2401',sqm:452.07,ph:1,st:'Vacated Dec 2026'},{u:'2402',sqm:338.
   {u:'2404',sqm:447.61,ph:1,st:'Vacant from 15 Jan 2027'},{u:'2405',sqm:319.03,ph:1,st:'Vacant from 15 Jan 2027'},{u:'2406',sqm:299.89,ph:1,st:'Vacant from 15 Jan 2027'}];
 const PH=[1,2].map(k=>{const us=UNITS.filter(x=>x.ph===k);const sqm=us.reduce((a,x)=>a+x.sqm,0);return {k,sqm,sqft:sqm*SQFT,units:us.map(x=>x.u)};});
 const fmt2s=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-const BASE={d2:12,acq:5,c1:200000,fom:300000,sup:250000,bon:1,wale:500000,payer:'inv',hr:2000,key:120000,brok:10,free:3,term:10,hesc:4,sc:0,dep:0,secM:8,secForm:'cash',secMargin:25,secFee:1.5,capex:550,fit:7,acct:3500,rent:3500,dens:70,occ:95,esc:5,split:70,fee:5,exit:0,exitY:5,eff:100};
-const FIX={cont:0,vat:0.05,mktPer:0,preopen:2,rampStart:0.60,rampStep:0.05,credit:0.01,
+const BASE={d2:12,acq:5,c1:200000,fom:300000,sup:250000,bon:1,wale:500000,payer:'inv',hr:2000,key:120000,brok:10,free:3,term:10,hesc:4,sc:0,dep:0,secM:8,secForm:'cash',secMargin:25,secFee:1.5,capex:550,fit:7,acct:3500,rent:3500,dens:70,occ:95,p2occ:100,esc:5,split:70,fee:5,exit:0,exitY:5,eff:100};
+const FIX={cont:0,vat:0.05,mktPer:0,preopen:2,rampStart:0.60,rampStep:0.10,credit:0.01,
   coreRef:105100,coreRefSqft:23000,coreItems:[['Facility and operations manager',18000,'One full-time manager'],['Reception and hospitality',18000,'Two full-time staff, hosted reception'],['IT support',7500,'Hybrid on-site service contract'],['Cleaning',10000,'Daily contract cleaning'],['Electricity and water',24000,'Metered, dense occupation'],['Internet',5000,'Two enterprise-grade providers'],['Pantry, consumables and supplies',8400,'Hosted pantry, coffee, stationery'],['Maintenance and MEP servicing',8000,'Planned maintenance reserve'],['Insurance, accounting and administration',6200,'Property and liability cover, bookkeeping, audit']],opexEsc:0.03,licence:50000,comm:0.10,leaseYears:3};
 FIX.staff=FIX.coreItems.slice(0,2).reduce((a,x)=>a+x[1],0); FIX.varRef=FIX.coreRef-FIX.staff;
 FIX.fitPay=[0.30,0.20,0.20,0.20]; FIX.fitRet=0.10;   // contractor terms: months 1-4 from handover, retention at completion
@@ -383,7 +383,8 @@ function engine(p){
     const up=capex+cont+vat+mkt+dep+brok+key;
     const core=Math.round(FIX.varRef*P.sqft/FIX.coreRefSqft/100)*100;   // variable costs, by area
     const open=hm+p.fit;
-    return Object.assign({},P,{i,hm,active,yr1Rent,capex,cont,vat,mkt,dep,brok,key,up,core,open,stabM:open+rampM,desks:P.sqft/p.dens,dp:Math.floor((hm-1)/12)});
+    const tgt=i===1?p.p2occ/100:stab, st=i===1?tgt:FIX.rampStart;   // phase 2 opens pre-let at its own level
+    return Object.assign({},P,{i,hm,active,yr1Rent,capex,cont,vat,mkt,dep,brok,key,up,core,open,tgt,st,stabM:open+(i===1?0:rampM),desks:P.sqft/p.dens,dp:Math.floor((hm-1)/12)});
   });
   const act=ph.filter(P=>P.active);
   const leasedSqm=act.reduce((a,P)=>a+P.sqm,0), desks=act.reduce((a,P)=>a+P.desks,0);
@@ -405,11 +406,12 @@ function engine(p){
       r.sc+=p.sc*P.sqft/12;
       if(m>=P.open){
         const tm=m-P.open, pty=Math.floor(tm/12);
-        const occ=Math.min(stab,FIX.rampStart+FIX.rampStep*tm);
+        const occ=Math.min(P.tgt,P.st+FIX.rampStep*tm);
         const rv=P.desks*occ*drate*(1-FIX.credit);
         r.rev+=rv; r['rev'+(P.i+1)]+=rv; occW+=P.desks*occ; r.dT+=P.desks;
         r.core+=P.core*Math.pow(1+FIX.opexEsc,tY);
-        if(pty%FIX.leaseYears===0) r.comm+=FIX.comm*P.desks*stab*drate;
+        {const c=tm%(FIX.leaseYears*12), oc=t=>Math.min(P.tgt,P.st+FIX.rampStep*t);   // paid at signing: new desks let this month, renewed every 3 years
+          r.comm+=FIX.comm*12*drate*P.desks*(oc(c)-(c===0?0:oc(c-1)));}
       }
     });
     if(m>=ph[0].open-FIX.preopen) r.core+=FIX.staff*Math.pow(1+FIX.opexEsc,tY);   // personnel: fixed for the whole floor, from 2 months before phase 1 opens
@@ -485,7 +487,7 @@ function engine(p){
   const fixedY=yrRows.reduce((a,x)=>a+x.opex,0);
   const revAt=(occ,rate)=>yrRows.reduce((a,x)=>a+x.dT*occ*(x.drate?x.drate/p.rent*rate:0)*(1-FIX.credit),0);
   const beOcc=fixedY/(revAt(1,p.rent)*(1-feeR));
-  const beRate=fixedY/(revAt(stab,1)*(1-feeR));
+  const beRate=fixedY/(yrRows.reduce((a,x)=>a+x.rev,0)/p.rent*(1-feeR));   // at target occupancy per phase
   const stabYears=years.slice(1,horizon); const avgYield=stabYears.length?stabYears.reduce((a,t)=>a+t.lp_op,0)/stabYears.length/equity:0;
   const sum=k=>act.reduce((a,P)=>a+P[k],0);
   return {ph,act,leasedSqm,desks,areaSqft:leasedSqm*SQFT,headRent:p.hr*leasedSqm,capex:sum('capex'),cont:sum('cont'),vatCapex:sum('vat'),initial:sum('mkt'),deposit:sum('dep'),secCash,secAmt,secL,key:p.key,brok:sum('brok'),
@@ -537,7 +539,7 @@ function renderFund(R,p){
   h+='<tr class="mut"><td>Cumulative</td>'+F.cum.map(v=>'<td>'+neg(v)+'</td>').join('')+'<td></td></tr>';
   h+='<tr class="hl"><td>Cash to fund in month</td>'+F.net.map(v=>'<td>'+(v<0?fmt(Math.round(-v)):'-')+'</td>').join('')+'<td>'+fmt(Math.round(F.net.reduce((a,v)=>a+(v<0?-v:0),0)))+'</td></tr>';
   $('tFund').innerHTML=h;
-  $('fundNote').textContent='Cash out of the investor by calendar month, from contract signing (Dec 2026) to the first rent date of lease year 2 (Jan 2028); outflows in brackets. Head rent is paid in advance per the LOI: the first payment on the rent start after the rent-free period covers the rest of lease year 1, then each 15 January for the full year. Fit-out is paid on contractor terms: 30% prepayment in the handover month, 20% in each of the next three months and 10% retention after the contractor hands over (the opening month); fit-out VAT is recovered after this window. The security deposit is due from 15 January 2028'+(p.secForm==='bg'?'; under the bank guarantee only the cash margin is shown':'')+'. Leasing commissions are spread monthly. The Dec 2027 cumulative matches the year-0 capital call in the returns; January 2028 is the single largest month because the security and a full year of rent in advance fall on the same date.';
+  $('fundNote').textContent='Cash out of the investor by calendar month, from contract signing (Dec 2026) to the first rent date of lease year 2 (Jan 2028); outflows in brackets. Head rent is paid in advance per the LOI: the first payment on the rent start after the rent-free period covers the rest of lease year 1, then each 15 January for the full year. Fit-out is paid on contractor terms: 30% prepayment in the handover month, 20% in each of the next three months and 10% retention after the contractor hands over (the opening month); fit-out VAT is recovered after this window. The security deposit is due from 15 January 2028'+(p.secForm==='bg'?'; under the bank guarantee only the cash margin is shown':'')+'. Leasing commissions are paid when member leases are signed: 10% of the annual rent of the desks let that month, again at each 3-year renewal. The Dec 2027 cumulative matches the year-0 capital call in the returns; January 2028 is the single largest month because the security and a full year of rent in advance fall on the same date.';
 }
 
 function render(){
@@ -616,7 +618,7 @@ function render(){
     prow('Handover',P=>'<td>'+dt(P.hm)+'</td>')+
     prow('Head rent starts (after '+p.free+' months free)',P=>'<td>'+dt(P.hm+p.free)+'</td>')+
     prow('Opens for trading (after '+p.fit+'-month fit-out)',P=>'<td>'+dt(P.open)+'</td>')+
-    prow('Reaches '+p.occ+'% occupancy',P=>'<td>'+dt(P.stabM)+'</td>')+
+    prow('Reaches target occupancy',P=>'<td>'+dt(P.stabM)+' ('+Math.round(P.tgt*100)+'%)</td>')+
     prow('Lease expiry (co-terminous)',P=>'<td>'+dt(p.term*12+1)+'</td>')+
     prow('Trading months in term',P=>'<td>'+Math.max(0,p.term*12-P.open+1)+'</td>')+
     prow('Upfront cost, investor-funded',P=>'<td>'+fm(P.up)+' &middot; '+(P.dp===0?'year 0':'year '+P.dp)+'</td>');
@@ -644,7 +646,7 @@ function render(){
     ['Legal and set-up / broker','AED '+fmt(p.key)+' once / '+p.brok+'% of each phase\'s Y1 rent (AED '+fmt(R.brok)+')'],
     ['Security',p.secM+' months at year 2 rent from 15 Jan 2028 ('+fm(R.secAmt)+'), '+(p.secForm==='bg'?'bank guarantee':'cash deposit')+', released at expiry'],['Rent-free / term / escalation',p.free+' months per phase / '+p.term+' years from 15 Jan 2027 / '+(p.hesc>0?p.hesc.toFixed(1)+'%':'fixed')],
     ['Capacity desks',fmt(R.desks)+' at '+p.dens+' sq ft of suite area each'],['Desk rate Y1 / escalation','AED '+fmt(p.rent)+' (RICE Sky Tower weighted 3,068) / '+p.esc+'%'],
-    ['Occupancy ramp','60% at each phase opening, +5 pts a month to '+p.occ+'%'],['Core operating cost','Personnel AED '+fmt(FIX.staff)+' a month fixed for the floor; variable AED '+fmt(P1.core)+' (phase 1) + '+fmt(P2.core)+' (phase 2) a month by area'],
+    ['Occupancy ramp','Phase 1: 60% at opening, +10 pts a month to '+p.occ+'%; phase 2: '+p.p2occ+'% from day one'],['Core operating cost','Personnel AED '+fmt(FIX.staff)+' a month fixed for the floor; variable AED '+fmt(P1.core)+' (phase 1) + '+fmt(P2.core)+' (phase 2) a month by area'],
     ['Operator terms',p.fee.toFixed(1)+'% of revenue + '+(100-p.split)+'% of NOI'],['Residual value',R.exitY?p.exit.toFixed(1)+'x NOI sale, year '+R.exitY:'none at lease expiry']
   ].map(u=>'<tr><td>'+u[0]+'</td><td style="text-align:left;white-space:normal">'+u[1]+'</td></tr>').join('');
   // core cost breakdown
