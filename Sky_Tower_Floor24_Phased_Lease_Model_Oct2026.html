@@ -150,8 +150,7 @@ th br+span{font-size:10px}
     <input type="range" id="iFree" min="0" max="12" step="1" value="3">
     <div class="hint" id="hFree"></div></div>
   <div class="ctl"><div class="row"><label>Lease Term</label><span class="val" id="vTerm"></span></div>
-    <div class="seg" id="segTerm" style="grid-template-columns:repeat(3,1fr)"><button data-v="5">5 yrs</button><button data-v="7">7 yrs</button><button data-v="10" class="on">10 yrs</button></div>
-    <div class="hint">From the phase 1 handover. Phase 2 joins the same lease and expires with it. Held to expiry; no renewal modelled.</div></div>
+    <div class="hint">Fixed at 10 years from the phase 1 signing on 15 January 2027. Phase 2 joins the same lease and expires with it. Held to expiry; no renewal modelled.</div></div>
   <div class="ctl"><div class="row"><label>Head Rent Escalation</label><span class="val" id="vHesc"></span></div>
     <input type="range" id="iHesc" min="0" max="5" step="0.5" value="4">
     <div class="hint">Annual uplift on the head rent each 1 April from 2028 (rent years run from 1 April), both phases. Base 4% fixed with no rent review; 0% = fixed rent.</div></div>
@@ -313,7 +312,7 @@ th br+span{font-size:10px}
   </div>
   <div class="grid2" style="margin-top:20px">
     <div><div class="galsub">Head rent per sqm vs fit-out cost</div><div class="tscroll"><table class="sensi" id="sKeyHr"></table></div></div>
-    <div><div class="galsub">Head rent per sqm vs lease term</div><div class="tscroll"><table class="sensi" id="sKeyTerm"></table></div></div>
+    <div><div class="galsub">Head rent per sqm vs head rent escalation</div><div class="tscroll"><table class="sensi" id="sKeyTerm"></table></div></div>
   </div>
   <div class="grid2" style="margin-top:20px">
     <div><div class="galsub">Investor share of NOI vs fit-out cost</div><div class="tscroll"><table class="sensi" id="sSplitCapex"></table></div></div>
@@ -359,7 +358,7 @@ const UNITS=[{u:'2401',sqm:452.07,ph:1,st:'Vacated Dec 2026'},{u:'2402',sqm:338.
   {u:'2404',sqm:447.61,ph:1,st:'Vacant from 15 Jan 2027'},{u:'2405',sqm:319.03,ph:1,st:'Vacant from 15 Jan 2027'},{u:'2406',sqm:299.89,ph:1,st:'Vacant from 15 Jan 2027'}];
 const PH=[1,2].map(k=>{const us=UNITS.filter(x=>x.ph===k);const sqm=us.reduce((a,x)=>a+x.sqm,0);return {k,sqm,sqft:sqm*SQFT,units:us.map(x=>x.u)};});
 const fmt2s=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-const BASE={d2:12,acq:5,c1:200000,fom:300000,sup:250000,bon:1,wale:500000,payer:'inv',hr:2000,key:120000,brok:10,free:3,term:10,hesc:4,sc:0,dep:0,secM:8,secForm:'cash',secMargin:25,secFee:1.5,capex:550,fit:7,acct:3500,rent:3500,dens:70,occ:95,p2occ:100,esc:5,split:70,fee:5,exit:0,exitY:5,eff:100};
+const BASE={d2:12,acq:5,c1:200000,fom:300000,sup:250000,bon:1,wale:500000,payer:'inv',hr:2000,key:120000,brok:10,free:3,term:10,hesc:4,sc:0,dep:0,secM:8,secForm:'cash',secMargin:25,secFee:1.5,capex:550,fit:7,acct:3500,rent:3500,dens:70,occ:95,p2occ:100,mdep:3,esc:5,split:70,fee:5,exit:0,exitY:5,eff:100};
 const FIX={cont:0,vat:0.05,mktPer:0,preopen:2,rampStart:0.60,rampStep:0.10,credit:0.01,
   coreRef:105100,coreRefSqft:23000,coreItems:[['Facility and operations manager',18000,'One full-time manager'],['Reception and hospitality',18000,'Two full-time staff, hosted reception'],['IT support',7500,'Hybrid on-site service contract'],['Cleaning',10000,'Daily contract cleaning'],['Electricity and water',24000,'Metered, dense occupation'],['Internet',5000,'Two enterprise-grade providers'],['Pantry, consumables and supplies',8400,'Hosted pantry, coffee, stationery'],['Maintenance and MEP servicing',8000,'Planned maintenance reserve'],['Insurance, accounting and administration',6200,'Property and liability cover, bookkeeping, audit']],opexEsc:0.03,licence:50000,comm:0.10,leaseYears:3};
 FIX.staff=FIX.coreItems.slice(0,2).reduce((a,x)=>a+x[1],0); FIX.varRef=FIX.coreRef-FIX.staff;
@@ -398,12 +397,12 @@ function engine(p){
   // security: 8 months at the rent rate in force, phase 1 at signing (15 Jan 2027), phase 2 at its handover
   const secL=act.map(P=>({i:P.i,amt:(p.secM||0)/12*p.hr*idx(P.hm-1)*P.sqm,m:P.hm})).filter(s=>s.amt>0&&s.m<=months);
   secL.forEach(s=>{s.cash=bgOn?s.amt*p.secMargin/100:s.amt;});
-  const rows=[];
+  const rows=[]; let mdepIn=0;
   for(let m=1;m<=months;m++){
     const ly=Math.floor((m-1)/12);
     const tY=m>=firstOpen?Math.floor((m-firstOpen)/12):0;
     const drate=p.rent*Math.pow(1+esc,tY);
-    const r={m,ly,rev:0,rev1:0,rev2:0,rent:0,sc:0,lic:licMonth,acct:(p.acct||0)*Math.pow(1+FIX.opexEsc,tY),bg:bgOn?secL.reduce((a,s)=>a+(m>=s.m?s.amt*p.secFee/100/12:0),0):0,core:0,comm:0,fee:0,occ:0,drate:0,dT:0,area:0,desksOpen:0};
+    const r={m,ly,rev:0,rev1:0,rev2:0,rent:0,sc:0,lic:licMonth,acct:(p.acct||0)*Math.pow(1+FIX.opexEsc,tY),bg:bgOn?secL.reduce((a,s)=>a+(m>=s.m?s.amt*p.secFee/100/12:0),0):0,core:0,comm:0,mdep:0,fee:0,occ:0,drate:0,dT:0,area:0,desksOpen:0};
     let occW=0;
     act.forEach(P=>{
       if(m<P.hm) return;
@@ -416,11 +415,14 @@ function engine(p){
         const rv=P.desks*occ*drate*(1-FIX.credit);
         r.rev+=rv; r['rev'+(P.i+1)]+=rv; occW+=P.desks*occ; r.dT+=P.desks;
         r.core+=P.core*Math.pow(1+FIX.opexEsc,tY);
+        {const oc0=t=>Math.min(P.tgt,P.st+FIX.rampStep*t), nd=oc0(tm)-(tm===0?0:oc0(tm-1));   // member deposits: months of desk rent on desks let this month
+          r.mdep+=(p.mdep||0)*drate*P.desks*nd; mdepIn+=(p.mdep||0)*drate*P.desks*nd;}
         {const c=tm%(FIX.leaseYears*12), oc=t=>Math.min(P.tgt,P.st+FIX.rampStep*t);   // paid at signing: new desks let this month, renewed every 3 years
           r.comm+=FIX.comm*12*drate*P.desks*(oc(c)-(c===0?0:oc(c-1)));}
       }
     });
     if(m>=ph[0].open-FIX.preopen) r.core+=FIX.staff*Math.pow(1+FIX.opexEsc,tY);   // personnel: fixed for the whole floor, from 2 months before phase 1 opens
+    if(m===months) r.mdep-=mdepIn;   // member deposits returned at the end of the head lease
     if(r.dT){r.occ=occW/r.dT; r.drate=drate;}
     r.fee=r.rev*feeR;
     r.opex=r.rent+r.sc+r.lic+r.acct+r.bg+r.core;
@@ -431,7 +433,7 @@ function engine(p){
   const years=[];
   for(let y=0;y<p.term;y++){
     const rs=rows.slice(y*12,(y+1)*12), t={};
-    ['rev','rev1','rev2','rent','sc','lic','acct','bg','core','comm','fee','opex','noi_bf','noi_af'].forEach(k=>t[k]=rs.reduce((a,x)=>a+x[k],0));
+    ['rev','rev1','rev2','rent','sc','lic','acct','bg','core','comm','fee','opex','noi_bf','noi_af','mdep'].forEach(k=>t[k]=rs.reduce((a,x)=>a+x[k],0));
     const tr=rs.filter(x=>x.dT>0); t.occ=tr.length?tr.reduce((a,x)=>a+x.occ*x.dT,0)/tr.reduce((a,x)=>a+x.dT,0):0;
     t.drate=tr.length?tr[tr.length-1].drate:0; t.area=rs[rs.length-1].area; t.dEnd=rs[rs.length-1].dT;
     t.lp_op=split*Math.max(t.noi_af,0); t.gp_op=(1-split)*Math.max(t.noi_af,0);
@@ -470,7 +472,7 @@ function engine(p){
   const lp=[], proj=[], distA=[];
   for(let y=0;y<=horizon;y++){
     let c=0, pc=0;
-    if(y>0){ c=years[y-1].lp_op; pc=Math.max(years[y-1].noi_af+years[y-1].fee,0); }
+    if(y>0){ c=years[y-1].lp_op; pc=Math.max(years[y-1].noi_af+years[y-1].fee,0); }   // member deposits are held as a liability, not distributed
     c+=vatRec[y]; pc+=vatRec[y];
     if(y===horizon){c+=depTot; pc+=depTot;}
     if(exitY && y===exitY){c+=exitVal*split; pc+=exitVal;}
@@ -519,7 +521,7 @@ const scName=d=>d<0?'Phase 1 only':d===12?'Base: handover Jan 2028':'Early hando
 
 function fundSched(R,p){
   const inv=p.payer!=='op', M=[];for(let m=1;m<=13;m++)M.push(m);
-  const keys=['brok','hlb','cons','fom','legal','fit','sec','rent','opx','fee','comm','sales','rev'];
+  const keys=['brok','hlb','cons','fom','legal','fit','sec','rent','opx','fee','comm','sales','rev','mdep'];
   const rows={};keys.forEach(k=>rows[k]=M.map(()=>0));
   const map={'Brokerage':'brok','Lease broker':'hlb','Consultant':'cons','Project mgmt':'fom','Sales':'sales'};
   M.forEach((m,i)=>{
@@ -528,7 +530,7 @@ function fundSched(R,p){
     R.ph.forEach(P=>{if(!P.active)return;const k=m-P.hm;let sh=(k>=0&&k<FIX.fitPay.length)?FIX.fitPay[k]:0;if(k===p.fit-1)sh+=FIX.fitRet;rows.fit[i]-=(P.capex+P.vat)*sh;});
     R.secL.forEach(s=>{if(s.m===m)rows.sec[i]-=s.cash;});
     R.rentPay.forEach(x=>{if(x.m===m)rows.rent[i]-=x.amt;});
-    const r=R.rows[m-1];rows.opx[i]-=r.sc+r.lic+r.acct+r.bg+r.core;rows.fee[i]-=r.fee;rows.comm[i]-=r.comm;rows.rev[i]+=r.rev;
+    const r=R.rows[m-1];rows.opx[i]-=r.sc+r.lic+r.acct+r.bg+r.core;rows.fee[i]-=r.fee;rows.comm[i]-=r.comm;rows.rev[i]+=r.rev;rows.mdep[i]+=r.mdep;
   });
   const net=M.map((m,i)=>keys.reduce((a,k)=>a+rows[k][i],0));
   let c=0;const cum=net.map(v=>c+=v);
@@ -540,7 +542,7 @@ function renderFund(R,p){
   const F=fundSched(R,p), n=12, ml=m=>{const t=m-1;return MON[((t%12)+12)%12]+' '+String(2027+Math.floor(t/12)).slice(2);};
   const kp=(l,v,sub)=>'<div style="background:#F4F6F8;border-radius:6px;padding:12px 14px"><div style="font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">'+l+'</div><div style="font-size:22px;font-weight:700;color:#051C2C;margin-top:4px">'+fm(v)+'</div><div style="font-size:11.5px;color:var(--muted);margin-top:2px">'+sub+'</div></div>';
   const jan=F.M.map(m=>m===1?1:0), s1=(a)=>a.slice(0,n);
-  $('fKpi').innerHTML=kp('Needed at signing, Jan 2027',-F.net[0],'fees, 12 months rent, security, 30% fit-out')+kp('Peak cumulative funding 2027',F.pk,'reached '+ml(F.pkm))+kp('Net funded by 31 Dec 2027',F.dec27,'after trading income from Aug 2027')+kp('Next call: Jan 2028',F.jan28,P2act(R)?'phase 2 handover: security, broker, 30% fit-out':'no phase 2 in this scenario');
+  $('fKpi').innerHTML=kp('Needed at signing, Jan 2027',-F.net[0],'fees, 12 months rent, security, 30% fit-out')+kp('Peak cumulative funding 2027',F.pk,'reached '+ml(F.pkm))+kp('Net funded by 31 Dec 2027',F.dec27,'after member rent and deposits from Aug 2027')+kp('Next call: Jan 2028',F.jan28,P2act(R)?'phase 2 handover: security, broker, 30% fit-out':'no phase 2 in this scenario');
   const hdr='<tr><th>AED</th>'+s1(F.M).map(m=>'<th>'+ml(m)+'</th>').join('')+'<th>2027 total</th></tr>';
   const z=v=>Math.abs(v)<0.5?'-':neg(v), tot=a=>s1(a).reduce((x,y)=>x+y,0);
   const row=(lab,a,cls='')=>'<tr class="'+cls+'"><td>'+lab+'</td>'+s1(a).map(v=>'<td>'+z(v)+'</td>').join('')+'<td>'+z(tot(a))+'</td></tr>';
@@ -549,7 +551,8 @@ function renderFund(R,p){
     ['2. Fit-out (incl. VAT, contractor terms 30/20/20/20, 10% final in month 7)',[['fit','Fit-out payments']]],
     ['3. Security - '+p.secM+' months\' rent, '+(p.secForm==='bg'?'bank guarantee cash margin':'cash deposit')+', returned at expiry',[['sec',p.secForm==='bg'?'Guarantee cash margin':'Cash deposit']]],
     ['4. Head rent paid in advance',[['rent','Head rent']]],
-    ['5. Operations (from the 15 Aug 2027 opening)',[['opx','Operating costs'],['fee','Management fee (operator)'],['comm','Leasing commissions (at signing)'],['sales','Performance-based sales expenses'],['rev','Revenue from members']]]];
+    ['5. Operating costs (from the 15 Aug 2027 opening)',[['opx','Operating costs'],['fee','Management fee (operator)'],['comm','Leasing commissions (at signing)'],['sales','Performance-based sales expenses']]],
+    ['6. Cash in from members',[['rev','Member rent (net of 1% credit loss)'],['mdep','Member deposits ('+p.mdep+' months\' rent, at signing)']]]];
   let h=hdr;
   G.forEach(([g,ls])=>{const ks=ls.map(x=>x[0]);if(!ks.some(k=>F.rows[k].slice(0,n).some(v=>Math.abs(v)>0.5)))return;
     h+='<tr class="mut"><td colspan="'+(n+2)+'"><b>'+g+'</b></td></tr>';
@@ -559,7 +562,7 @@ function renderFund(R,p){
   h+='<tr class="mut"><td>Cumulative</td>'+s1(F.cum).map(v=>'<td>'+neg(v)+'</td>').join('')+'<td></td></tr>';
   h+='<tr class="hl"><td>Cash to fund in month</td>'+s1(F.net).map(v=>'<td>'+(v<0?fmt(Math.round(-v)):'-')+'</td>').join('')+'<td>'+fmt(Math.round(s1(F.net).reduce((a,v)=>a+(v<0?-v:0),0)))+'</td></tr>';
   $('tFund').innerHTML=h;
-  $('fundNote').textContent='Cash out of the investor by calendar month for the first year, 1 January - 31 December 2027; outflows in brackets. The lease for 2401, 2404, 2405 and 2406 is signed on 15 January 2027. At signing: 12 months of head rent at AED '+fmt(p.hr)+'/sqm, which covers the space until 31 March 2028, and security of '+p.secM+' months\' rent ('+(p.secForm==='bg'?'bank guarantee, '+p.secMargin+'% cash margin shown':'cash deposit, refunded at expiry')+'); the next rent payment is due on 1 April 2028 at +'+p.hesc+'%. Brokerage fee, pre-launch consulting, head-lease broker, fit-out management and legal set-up are also paid in January 2027. Fit-out is paid on the general contractor\'s schedule: 30% in month 1 (January), 20% in each of months 2-4 and the 10% final payment in month 7 (July), held until the space is let. Phase 1 opens on 15 August 2027; leasing commissions are paid as members sign. Fit-out VAT is recovered in 2028. Returns are on an accrual basis; this schedule shows the actual cash timing.';
+  $('fundNote').textContent='Cash out of the investor by calendar month for the first year, 1 January - 31 December 2027; outflows in brackets. The lease for 2401, 2404, 2405 and 2406 is signed on 15 January 2027. At signing: 12 months of head rent at AED '+fmt(p.hr)+'/sqm, which covers the space until 31 March 2028, and security of '+p.secM+' months\' rent ('+(p.secForm==='bg'?'bank guarantee, '+p.secMargin+'% cash margin shown':'cash deposit, refunded at expiry')+'); the next rent payment is due on 1 April 2028 at +'+p.hesc+'%. Brokerage fee, pre-launch consulting, head-lease broker, fit-out management and legal set-up are also paid in January 2027. Fit-out is paid on the general contractor\'s schedule: 30% in month 1 (January), 20% in each of months 2-4 and the 10% final payment in month 7 (July), held until the space is let. Phase 1 opens on 15 August 2027 at 60% occupancy, adding 10 points a month to 95% in December; members pay monthly and leave a deposit of '+p.mdep+' months\' rent when they sign, held and returned at the end of the head lease; leasing commissions are paid as members sign. Fit-out VAT is recovered in 2028. Returns are on an accrual basis; this schedule shows the actual cash timing.';
 }
 function P2act(R){return R.ph[1].active;}
 
@@ -576,7 +579,7 @@ function render(){
   $('vKey').textContent=fm(p.key); $('hKey').textContent='Lease documentation, SPV / ADGM company set-up and permits, paid once at signing; phase 2 is added by addendum. Funded by the investor as part of equity. Launch marketing is covered by the pre-launch consulting fee, not budgeted separately.';
   $('vBrok').textContent=p.brok.toFixed(1)+'% = '+fm(R.brok); $('hBrok').textContent=p.brok.toFixed(1)+'% of each phase\'s first-year head rent, paid at its handover: phase 1 '+fm(P1.brok)+', phase 2 '+fm(P2.brok)+'. Funded by the investor as part of equity.';
   $('vFree').textContent=p.free+' months'; $('hFree').textContent='Phase 2 only: rent waived for the first '+p.free+' months from its handover (worth '+fm(P2.yr1Rent*p.free/12)+'). Phase 1 pays 12 months at signing covering to 31 Mar 2028, i.e. rent effectively from 1 Apr 2027. Base: 3 months.';
-  $('vTerm').textContent=p.term+' years';
+  $('vTerm').textContent='10 years';
   $('vHesc').textContent=p.hesc.toFixed(1)+'% / yr';
   $('vSc').textContent='AED '+p.sc; $('hSc').textContent=p.sc?'AED '+fmt(p.sc*FIX.sqft)+' a year on the full floor, on top of rent.':'Included in the AED '+fmt(p.hr)+'/sqm head rent (landlord quotes inclusive). Raise only if service charge is billed separately (Sky Tower standard 18/sq ft)';
   $('vSecM').textContent=p.secM+' months'; $('vSecForm').textContent=p.secForm==='bg'?'Bank guarantee':'Cash deposit'; $('vSecMargin').textContent=p.secMargin+'%'; $('vSecFee').textContent=p.secFee.toFixed(2)+'%';
@@ -762,9 +765,9 @@ function render(){
   h='<tr><th>Head rent \\ Fit-out</th>'+cpx.map(c=>'<th>'+c+'/sq ft</th>').join('')+'</tr>';
   hrs.forEach(x=>{h+='<tr><td>AED '+fmt(x)+'/sqm</td>'+cpx.map(c=>cell(engine(Object.assign({},p,{capex:c,hr:x})).irr,c===p.capex&&x===p.hr)).join('')+'</tr>';});
   $('sKeyHr').innerHTML=h;
-  const terms=[5,7,10];
-  h='<tr><th>Head rent \\ Term</th>'+terms.map(t=>'<th>'+t+' yrs</th>').join('')+'</tr>';
-  hrs.forEach(x=>{h+='<tr><td>AED '+fmt(x)+'/sqm</td>'+terms.map(t=>cell(engine(Object.assign({},p,{hr:x,term:t,exitY:Math.min(p.exitY,t-1)})).irr,x===p.hr&&t===p.term)).join('')+'</tr>';});
+  const escs=[3,4,5,6];
+  h='<tr><th>Head rent \\ Escalation</th>'+escs.map(t=>'<th>'+t+'%</th>').join('')+'</tr>';
+  hrs.forEach(x=>{h+='<tr><td>AED '+fmt(x)+'/sqm</td>'+escs.map(t=>cell(engine(Object.assign({},p,{hr:x,hesc:t})).irr,x===p.hr&&t===p.hesc)).join('')+'</tr>';});
   $('sKeyTerm').innerHTML=h;
   const splits=[60,70,80,90,100], cps=[350,450,550,650,750];
   h='<tr><th>Split \\ Fit-out</th>'+cps.map(c=>'<th>'+c+'/sq ft</th>').join('')+'</tr>';
