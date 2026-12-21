@@ -221,8 +221,8 @@ canvas{max-height:300px}
     <div class="hint">Applied to exit-year NOI (before fee)</div></div>
   <div class="subhdr">Partnership terms</div>
   <div class="ctl"><div class="row"><label>Operating Profit Split</label><span class="val" id="vShare"></span></div>
-    <input type="range" id="iShare" min="0" max="50" step="1" value="30">
-    <div class="hint">Operator share of NOI after mgmt fee &middot; base LP 70 / GP 30</div></div>
+    <input type="range" id="iShare" min="0" max="50" step="1" value="20">
+    <div class="hint">Operator share of NOI after mgmt fee &middot; base LP 80 / GP 20</div></div>
   <div class="ctl"><div class="row"><label>Exit Residual Split</label><span class="val" id="vRes"></span></div>
     <input type="range" id="iRes" min="0" max="40" step="1" value="30">
     <div class="hint">GP share of proceeds above returned capital and preferred return &middot; base 70 / 30</div></div>
@@ -356,7 +356,7 @@ canvas{max-height:300px}
 <script>
 // Sky Tower Deliverables - dashboard calculation engine
 // Base case matched to the Google Sheets model (Jul 2026 negotiation copy):
-// rent 3,200/desk, CapEx 550/sq ft, 5% mgmt fee, 30% profit share, exit Y2 @ 10% cap,
+// rent 3,200/desk, CapEx 550/sq ft, 5% mgmt fee, 20% profit share (30% in the Jul 2026 sheet; 80/20 from 21 Dec 2026), exit Y2 @ 10% cap,
 // waterfall = return of capital then straight 70/30 LP/GP (no pref, no catch-up), tax off.
 const FIX = {
   sqft: 23000, sqm: 23000 * 0.092903, price: 35000000, acqPct: 0.041,
@@ -379,7 +379,7 @@ const MON = ["Sep","Oct","Nov","Dec","Jan","Feb","Mar","Apr","May","Jun","Jul","
 const mlabel = m => MON[((m % 12) + 12) % 12] + " " + (2026 + Math.floor((m + 8) / 12));
 const BASE = {
   price: 48000000,
-  rent0: 3200, occ: 0.95, fee: 0.05, pshare: 0.30,
+  rent0: 3200, occ: 0.95, fee: 0.05, pshare: 0.20,
   resGP: 0.30, esc: 0.05, oesc: 0.03, exitYear: 2, cap: 0.10, fitout: 6,
   capexSqft: 550, tax: false,
   scen: 1, buyMult: 1.00, pref: 0.08

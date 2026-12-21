@@ -167,7 +167,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:11.5px;col
     <div class="hint">Applied each trading year. Sky Tower standard 5%.</div></div>
   <div class="subhdr">Operator terms</div>
   <div class="ctl"><div class="row"><label>Investor Share of NOI</label><span class="val" id="vSplit"></span></div>
-    <input type="range" id="iSplit" min="50" max="100" step="5" value="70">
+    <input type="range" id="iSplit" min="50" max="100" step="5" value="80">
     <div class="hint" id="hSplit"></div></div>
   <div class="ctl"><div class="row"><label>Management Fee (of revenue)</label><span class="val" id="vFee"></span></div>
     <input type="range" id="iFee" min="0" max="8" step="0.5" value="5">
@@ -278,14 +278,14 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:11.5px;col
 </div></main>
 
 <footer><div class="wrap">
-  <b style="color:var(--navy)">Method and assumptions.</b> Monthly engine, two units on the same floor of 750 sqm and 315 sqm (1,065 sqm, 11,464 sq ft), all of it rentable suite area and run as one serviced-office operation. Direct 10-year head lease from the landlord at AED 2,000/sqm in year 1 (AED 2.13M), 3 months rent-free from handover, 5% annual escalation on the head rent; desk rate also escalates 5% a year; service charge from day one; security deposit returned at term end. No compensation to any outgoing tenant. Fit-out AED 550/sq ft plus 5% contingency, 9 months; 5% VAT on fit-out funded at closing and recovered in lease year 1. Legal and company set-up AED 120,000; broker commission on the head lease 10% of first-year head rent (AED 213,000), paid at signing; launch marketing AED 250,000 (Sky Tower full-floor budget scaled to the area). Two months of pre-opening payroll. Trading opens at 60% of capacity desks, rising 5 points a month to stabilisation; 1% credit loss. Capacity 70 sq ft of suite area per desk. Core operating costs are the Sky Tower Floor 38 budget (AED 105,100 a month for 23,000 sq ft) scaled pro rata to 1,065 sqm, 3% escalation; ADGM licence AED 50,000 a year. Leasing commission 10% of contracted annual rent on origination and each 3-year renewal. Operator: 5% management fee on collected revenue, then a 70/30 investor/operator split of each year's positive NOI after fee (no loss carry-forward); the investor funds any negative year through a working-capital reserve sized at closing. Returns are pre-tax and unlevered; no residual value at lease expiry unless the optional business-sale control is switched on.<br><br>
+  <b style="color:var(--navy)">Method and assumptions.</b> Monthly engine, two units on the same floor of 750 sqm and 315 sqm (1,065 sqm, 11,464 sq ft), all of it rentable suite area and run as one serviced-office operation. Direct 10-year head lease from the landlord at AED 2,000/sqm in year 1 (AED 2.13M), 3 months rent-free from handover, 5% annual escalation on the head rent; desk rate also escalates 5% a year; service charge from day one; security deposit returned at term end. No compensation to any outgoing tenant. Fit-out AED 550/sq ft plus 5% contingency, 9 months; 5% VAT on fit-out funded at closing and recovered in lease year 1. Legal and company set-up AED 120,000; broker commission on the head lease 10% of first-year head rent (AED 213,000), paid at signing; launch marketing AED 250,000 (Sky Tower full-floor budget scaled to the area). Two months of pre-opening payroll. Trading opens at 60% of capacity desks, rising 5 points a month to stabilisation; 1% credit loss. Capacity 70 sq ft of suite area per desk. Core operating costs are the Sky Tower Floor 38 budget (AED 105,100 a month for 23,000 sq ft) scaled pro rata to 1,065 sqm, 3% escalation; ADGM licence AED 50,000 a year. Leasing commission 10% of contracted annual rent on origination and each 3-year renewal. Operator: 5% management fee on collected revenue, then an 80/20 investor/operator split of each year's positive NOI after fee (no loss carry-forward); the investor funds any negative year through a working-capital reserve sized at closing. Returns are pre-tax and unlevered; no residual value at lease expiry unless the optional business-sale control is switched on.<br><br>
   <b style="color:var(--navy)">Sources.</b> Desk pricing: RICE Offices rate card, September 2026 (Sky Tower L25 Premium and L34 Business, 11 suites, ex-VAT), RICE Radiant pre-lease rate card; Centrum Sky Tower, The Executive Centre, Regus, Cloud Spaces public rate cards and Office Hub listings (Aug-Sep 2026). Market rents: Property Finder and Bayut Sky Tower office listings (Sep 2026); Cushman &amp; Wakefield Abu Dhabi Mid-Year 2026; Savills Abu Dhabi Q2 2026. Cost basis: Sky Tower Floor 38 operating budget and Deliverables model, July 2026. October 2026. For the intended recipient only.
 </div></footer>
 
 <script>
 try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
 const SQFT=10.7639;
-const BASE={hr:2000,key:120000,brok:10,free:3,term:10,hesc:5,sc:18,dep:25,capex:550,fit:9,rent:3500,dens:70,occ:95,esc:5,split:70,fee:5,exit:0,exitY:5,eff:100};
+const BASE={hr:2000,key:120000,brok:10,free:3,term:10,hesc:5,sc:18,dep:25,capex:550,fit:9,rent:3500,dens:70,occ:95,esc:5,split:80,fee:5,exit:0,exitY:5,eff:100};
 const FIX={sqm:1065,u1:750,u2:315,cont:0.05,vat:0.05,setup:0,legal:0,marketing:250000,preopen:2,rampStart:0.60,rampStep:0.05,credit:0.01,
   coreMonth:Math.round(105100*1065*10.7639/23000/100)*100,payrollShare:53500/105100,opexEsc:0.03,licence:50000,comm:0.10,leaseYears:3};
 FIX.area=FIX.sqm; FIX.sqft=FIX.sqm*SQFT;
@@ -391,7 +391,7 @@ function render(){
   $('vDens').textContent=p.dens+' sq ft'; $('hDens').textContent=fmt(R.desks)+' capacity desks on '+fmt(FIX.sqft)+' sq ft of suites. Sky Tower planning standard 70 sq ft (6.5 sqm); RICE runs ~95 on its floor plates (65 inside suites at 68% efficiency).';
   $('vOcc').textContent=p.occ+'%'; $('vBE').textContent=pct(R.beOcc,0)+' occupancy at AED '+fmt(p.rent)+'/desk (stabilised year).';
   $('vEsc').textContent=p.esc+'% / yr';
-  $('vSplit').textContent=p.split+' / '+(100-p.split); $('hSplit').textContent='Investor '+p.split+'% / operator '+(100-p.split)+'% of each year\'s positive NOI after fee. No loss carry-forward. Sky Tower negotiated set: 70 / 30.';
+  $('vSplit').textContent=p.split+' / '+(100-p.split); $('hSplit').textContent='Investor '+p.split+'% / operator '+(100-p.split)+'% of each year\'s positive NOI after fee. No loss carry-forward. Sky Tower negotiated set: 80 / 20.';
   $('vFee').textContent=p.fee.toFixed(1)+'%';
   $('vExit').textContent=p.exit>0?p.exit.toFixed(1)+'x NOI':'none';
   $('vExitY').textContent='end of year '+p.exitY;
